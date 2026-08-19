@@ -323,8 +323,8 @@ def main() -> None:
             left=0.025,
             right=0.975,
             top=0.978,
-            bottom=0.105,
-            hspace=0.105,
+            bottom=0.078,
+            hspace=0.070,
         )
         add_shared_north_arrow_and_scale(fig, axes[0], bounds)
 

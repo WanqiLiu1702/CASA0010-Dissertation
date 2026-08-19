@@ -275,22 +275,22 @@ def make_figure():
     ax.text(
         left_x + 2.30,
         row1_y + 0.53,
-        "Greater London boundary\n2024 allocated population",
+        "London boundary\nAllocated population (2024)",
         ha="left",
         va="top",
         color=INK,
-        fontsize=13.1,
+        fontsize=12.2,
         linespacing=1.12,
     )
     section_label(ax, left_x + 1.70, row1_y + 1.08, "Process")
     ax.text(
         left_x + 1.70,
         row1_y + 1.36,
-        "6,672 boundary-clipped 500 m cells\n3 km service and network buffer\nOne representative origin per cell",
+        "6,672 clipped 500 m cells\n3 km service/network buffer\nOne origin per cell",
         ha="left",
         va="top",
         color=INK,
-        fontsize=11.6,
+        fontsize=11.4,
         linespacing=1.07,
     )
 
@@ -328,7 +328,7 @@ def make_figure():
     ax.text(
         left_x + 1.62,
         row2_y + 1.45,
-        "Walkable ways within\n3 km buffer\nBNG projection\nLargest connected\ncomponent",
+        "Walkable ways in\n3 km buffer\nBNG projection\nLargest connected\ncomponent",
         ha="left",
         va="top",
         color=INK,

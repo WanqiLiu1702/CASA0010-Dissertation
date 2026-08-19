@@ -106,7 +106,7 @@ Wanqi Liu
 CASA0010 Dissertation
 
 \vspace{0.55cm}
-Supervisor: Maarten Vanhoof
+Supervisor: Dr Maarten Vanhoof
 
 \vspace{0.75cm}
 \begin{minipage}{0.72\textwidth}
@@ -330,7 +330,7 @@ This chapter translates the research question into the London analytical design.
 
 \section{Ethics}\label{ethics}
 
-This study used secondary spatial data from official or openly available sources. The analysis contained 500 m grid cells and aggregate population records. All datasets were handled under their providers\textquotesingle{} published licences, with source, date and licensing recorded in the project data registry.
+This study used secondary spatial data from official or openly available sources. The analysis contained 500 m grid cells and aggregate population records. All datasets were handled under their providers\textquotesingle{} published licences, with source, date and licensing recorded in the project data registry. Code, released derived results and reproducibility documentation are available at \href{https://github.com/WanqiLiu1702/CASA0010-Dissertation}{github.com/WanqiLiu1702/CASA0010-Dissertation}.
 
 The measures represent potential geographic access under common assumptions about the pedestrian network. Affordability, service capacity, quality, perceived safety, individual need and realised use require additional evidence. Regression estimates describe conditional associations across the current cross-section. Out-of-fold deficit maps show where observed accessibility differs from model predictions. Reporting presents grid-cell and population summaries separately and includes sensitivity results for the main analytical choices.
 
@@ -346,24 +346,24 @@ The spatial framework comprised 6,672 500 m grid cells intersecting the Greater 
 \clearpage
 \begin{figure}[p]
 \centering
-\includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{media/fig_3_2_1_service_domains_1_to_3.png}
-\caption[Shopping, dining and healthcare service inputs across London]{Spatial distribution of the first three service-domain inputs across London: (A) shopping and supply; (B) food and dining; and (C) basic healthcare. The solid outer line marks the Greater London administrative boundary, borough boundaries are shown in grey and the dashed line marks the 3 km service and network buffer. Points represent facility locations.}
+\includegraphics[width=\textwidth,height=0.89\textheight,keepaspectratio]{media/fig_3_2_1_service_domains_1_to_3.png}
+\caption[Shopping, dining and healthcare service inputs across London]{Service inputs for (A) shopping and supply, (B) food and dining and (C) basic healthcare across Greater London and the 3 km buffer.}
 \label{fig:service-domains-1-to-3}
 \end{figure}
 \clearpage
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{media/fig_3_2_2_service_domains_4_to_6.png}
-\caption[Education, green-space and recreation service inputs across London]{Spatial distribution of the next three service-domain inputs across London: (A) education and learning; (B) green public space; and (C) sports and recreation. The solid outer line marks the Greater London administrative boundary, borough boundaries are shown in grey and the dashed line marks the 3 km service and network buffer. Points represent facility locations; public parks are shown as site polygons, with pedestrian entrances used for routing.}
+\includegraphics[width=\textwidth,height=0.89\textheight,keepaspectratio]{media/fig_3_2_2_service_domains_4_to_6.png}
+\caption[Education, green-space and recreation service inputs across London]{Service inputs for (A) education and learning, (B) green public space and (C) sports and recreation across Greater London and the 3 km buffer. Parks are shown as site polygons; entrances were used for routing.}
 \label{fig:service-domains-4-to-6}
 \end{figure}
 \clearpage
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{media/fig_3_2_3_service_domains_7_to_9.png}
-\caption[Culture, public-service and public-transport inputs across London]{Spatial distribution of the final three service-domain inputs across London: (A) culture and community; (B) daily public services; and (C) public transport. The solid outer line marks the Greater London administrative boundary, borough boundaries are shown in grey and the dashed line marks the 3 km service and network buffer. Points represent facility or access locations; public-transport access nodes were consolidated to stop or station sites for facility counts.}
+\includegraphics[width=\textwidth,height=0.89\textheight,keepaspectratio]{media/fig_3_2_3_service_domains_7_to_9.png}
+\caption[Culture, public-service and public-transport inputs across London]{Service inputs for (A) culture and community, (B) daily public services and (C) public transport across Greater London and the 3 km buffer.}
 \label{fig:service-domains-7-to-9}
 \end{figure}
 \clearpage
@@ -609,9 +609,9 @@ Local walking-network reach was calculated from the pedestrian-network node snap
 
 Figure 3.5.1 maps the four variables in their original units. Population density, mean topological street-segment length and local walking-network reach were transformed using log(1 + x) for modelling because their cell-level distributions were right-skewed. Building coverage remained a ratio. The four model predictors were subsequently standardised to a mean of zero and a standard deviation of one, allowing their coefficients to be compared on a common scale.
 
-\begin{figure}
+\begin{figure}[p]
 \centering
-\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{media/image40.png}
+\makebox[\textwidth][c]{\includegraphics[width=1.08\textwidth,keepaspectratio]{media/image40.png}}
 \caption[Core urban morphology variables across London]{Core urban morphology variables across London. (A) Population density. (B) Building coverage ratio. (C) Mean topological street-segment length. (D) Total walking-network length reachable within an 800 m network radius. All panels show the 500 m analysis grid within the London administrative boundary. Legends report raw measurement units; values at or above the upper endpoint share the final colour. The 20 km scale bar and north arrow in Panel D apply to all panels.}
 \end{figure}
 
@@ -870,21 +870,21 @@ The three common-scale map figures reveal the spatial structure behind these dif
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.92\textwidth,height=0.82\textheight,keepaspectratio]{media/image45.png}
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{media/image45.png}
 \caption[Nearest walking times for shopping, food and healthcare]{Nearest service-domain walking times at the 500 m grid-cell scale. (A) Shopping and supply. (B) Food and dining. (C) Basic healthcare. The continuous colour scale covers 0--15 minutes; longer times share the upper colour.}
 \end{figure}
 \clearpage
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.92\textwidth,height=0.82\textheight,keepaspectratio]{media/image46.png}
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{media/image46.png}
 \caption[Nearest walking times for education, green space and recreation]{Nearest service-domain walking times at the 500 m grid-cell scale. (A) Education and learning. (B) Green public space. (C) Sports and recreation. The continuous colour scale covers 0--15 minutes; longer times share the upper colour.}
 \end{figure}
 \clearpage
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=0.92\textwidth,height=0.82\textheight,keepaspectratio]{media/image47.png}
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{media/image47.png}
 \caption[Nearest walking times for culture, public services and transport]{Nearest service-domain walking times at the 500 m grid-cell scale. (A) Culture and community. (B) Daily public services. (C) Public transport. The continuous colour scale covers 0--15 minutes; longer times share the upper colour.}
 \end{figure}
 \clearpage
@@ -947,10 +947,10 @@ Sports and recreation & 91.1 & 98.8 & 86.4 & 97.7 \\
 Public transport & 92.0 & 99.3 & 89.3 & 99.0 \\
 \end{longtable}
 
-\begin{figure}
+\begin{figure}[p]
 \centering
-\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{media/image36.png}
-\caption[Nearby facilities reachable within a 15-minute walk]{Nearby facilities reachable within a 15-minute walk. (A) Total number of distinct domain-classified facilities reachable from each grid cell; the colour scale is logarithmic and values above the 99th percentile use the upper colour. (B) Number of the nine service domains containing at least two distinct facilities reachable within 15 minutes, representing how broadly alternatives are distributed across domains. Park entrances are consolidated to park sites and public-transport access nodes to distinct stop or station sites before counting.}
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{media/image36.png}
+\caption[Nearby facilities reachable within a 15-minute walk]{Nearby facility choice within 15 minutes. (A) Total distinct facilities, shown on a logarithmic scale capped at the 99th percentile. (B) Service domains containing at least two distinct facilities. Park entrances and public-transport access nodes are consolidated to sites before counting.}
 \end{figure}
 
 Figure 4.2.5 distinguishes the total number of nearby facilities from the distribution of alternatives across the nine domains. Reachable facility count forms a strong central and inner-urban concentration (Figure 4.2.5A): grid cells reached 99.0 distinct facilities on average, compared with a population-weighted mean of 167.5. The second map shows how many domains contain at least two facilities (Figure 4.2.5B). Grid cells met this condition in 6.34 domains on average, rising to 8.10 after population weighting; all nine domains contained at least two facilities in 36.9\% of cells and for 62.2\% of the allocated population. Section 4.3 models the total distinct-facility count, while Panel B describes how broadly alternatives are distributed among service domains.

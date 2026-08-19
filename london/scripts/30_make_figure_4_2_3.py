@@ -158,15 +158,15 @@ def main() -> None:
     london = gpd.read_file(LONDON_PATH).to_crs(depth.crs)
 
     fig, axes = plt.subplots(
-        1,
         2,
-        figsize=(8.2, 4.8),
+        1,
+        figsize=(8.2, 9.9),
         gridspec_kw={
-            "left": 0.015,
-            "right": 0.985,
-            "bottom": 0.17,
-            "top": 0.955,
-            "wspace": 0.10,
+            "left": 0.035,
+            "right": 0.965,
+            "bottom": 0.055,
+            "top": 0.975,
+            "hspace": 0.25,
         },
         facecolor="white",
     )
@@ -192,9 +192,9 @@ def main() -> None:
         ScalarMappable(norm=norm_a, cmap=warm),
         ax=axes[0],
         orientation="horizontal",
-        fraction=0.045,
-        pad=0.024,
-        aspect=26,
+        fraction=0.040,
+        pad=0.020,
+        aspect=34,
     )
     ticks_a = [1, 5, 10, 25, 50, 100, 250, 500]
     ticks_a = [tick for tick in ticks_a if tick <= vmax]
@@ -203,7 +203,7 @@ def main() -> None:
     cbar_a.ax.tick_params(length=3.5, width=0.7, labelsize=12.5)
     cbar_a.outline.set_linewidth(0.7)
     cbar_a.set_label(
-        "Distinct facilities reachable\nwithin 15 minutes",
+        "Distinct facilities reachable within 15 minutes",
         labelpad=6,
         fontsize=13.5,
         linespacing=1.05,
@@ -226,16 +226,16 @@ def main() -> None:
         ScalarMappable(norm=norm_b, cmap=BREADTH_CMAP),
         ax=axes[1],
         orientation="horizontal",
-        fraction=0.045,
-        pad=0.024,
-        aspect=26,
+        fraction=0.040,
+        pad=0.020,
+        aspect=34,
         ticks=np.arange(10),
         boundaries=bins_b,
     )
     cbar_b.ax.tick_params(length=3.5, width=0.7, labelsize=12.5)
     cbar_b.outline.set_linewidth(0.7)
     cbar_b.set_label(
-        "Domains with at least two facilities\nwithin 15 minutes",
+        "Domains with at least two facilities within 15 minutes",
         labelpad=6,
         fontsize=13.5,
         linespacing=1.05,

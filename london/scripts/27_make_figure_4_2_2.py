@@ -133,7 +133,7 @@ def add_shared_scale_bar_and_north_arrow(
 
     scale_x0 = 0.028
     scale_x1 = scale_x0 + scale_width
-    scale_y = 0.081
+    scale_y = 0.092
     tick_height = 0.009
     fig.add_artist(
         Line2D(
@@ -168,8 +168,8 @@ def add_shared_scale_bar_and_north_arrow(
     )
 
     north_x = 0.962
-    north_y0 = 0.050
-    north_y1 = 0.098
+    north_y0 = 0.072
+    north_y1 = 0.116
     arrow = FancyArrowPatch(
         (north_x, north_y0),
         (north_x, north_y1),
@@ -204,7 +204,7 @@ def main() -> None:
 
     for group_index, figure_stem in enumerate(FIGURE_STEMS):
         group = DOMAIN_SPECS[group_index * 3 : (group_index + 1) * 3]
-        fig, axes = plt.subplots(3, 1, figsize=(8.2, 10.8), facecolor="white")
+        fig, axes = plt.subplots(3, 1, figsize=(8.2, 10.35), facecolor="white")
         for ax, (domain, label), letter in zip(axes, group, "ABC", strict=True):
             draw_map(
                 ax,
@@ -221,13 +221,13 @@ def main() -> None:
         fig.subplots_adjust(
             left=0.025,
             right=0.975,
-            top=0.962,
-            bottom=0.155,
-            hspace=0.190,
+            top=0.975,
+            bottom=0.125,
+            hspace=0.105,
         )
         add_shared_scale_bar_and_north_arrow(fig, axes[0])
 
-        colorbar_ax = fig.add_axes([0.22, 0.041, 0.56, 0.018])
+        colorbar_ax = fig.add_axes([0.22, 0.025, 0.56, 0.018])
         colorbar = fig.colorbar(
             mpl.cm.ScalarMappable(norm=norm, cmap=cmap),
             cax=colorbar_ax,
