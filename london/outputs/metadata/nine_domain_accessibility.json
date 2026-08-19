@@ -1,0 +1,154 @@
+{
+  "generated_by": "london/scripts/23_build_nine_domain_accessibility.py",
+  "grid_cells": 6672,
+  "allocated_population": 9089515.973143192,
+  "facility_layers": 13,
+  "service_domains": 9,
+  "walking_speed_m_per_min": 80.0,
+  "routing_cutoff_min": 60.0,
+  "access_threshold_min": 15.0,
+  "score_half_life_min": 10.0,
+  "domain_coverage_rule": "at least one constituent layer within 15 minutes",
+  "domain_score_rule": "equal mean of constituent layer half-life scores",
+  "overall_score_rule": "equal mean of nine domain scores",
+  "cell_mean_domains_within_15min": 7.225569544364508,
+  "population_weighted_mean_domains_within_15min": 8.587089900972991,
+  "cell_mean_equal_domain_score": 53.240878183557484,
+  "population_weighted_mean_equal_domain_score": 64.36708793330241,
+  "cell_mean_equal_domain_time_min": 11.31447989592465,
+  "population_weighted_mean_equal_domain_time_min": 7.1797577643000805,
+  "cell_all_9_coverage_pct": 54.75119904076738,
+  "population_all_9_coverage_pct": 80.33192931428405,
+  "routing_summary": [
+    {
+      "facility_layer": "food_retail",
+      "facility_points": 7457,
+      "unique_seed_nodes": 7151,
+      "destination_snap_median_m": 13.671356971798973,
+      "destination_snap_p95_m": 29.682317284747715,
+      "reached_cells_within_60min": 6671,
+      "median_nearest_time_min": 7.869621996494916,
+      "p95_nearest_time_min": 29.412769640177082
+    },
+    {
+      "facility_layer": "dining_social",
+      "facility_points": 17159,
+      "unique_seed_nodes": 14757,
+      "destination_snap_median_m": 11.975205462785794,
+      "destination_snap_p95_m": 27.074586079569453,
+      "reached_cells_within_60min": 6666,
+      "median_nearest_time_min": 8.09571778671816,
+      "p95_nearest_time_min": 27.14287717489236
+    },
+    {
+      "facility_layer": "gp_primary_care",
+      "facility_points": 1217,
+      "unique_seed_nodes": 1088,
+      "destination_snap_median_m": 19.356332135579503,
+      "destination_snap_p95_m": 43.08945785371766,
+      "reached_cells_within_60min": 6661,
+      "median_nearest_time_min": 12.809266606271418,
+      "p95_nearest_time_min": 38.295398771869806
+    },
+    {
+      "facility_layer": "pharmacy",
+      "facility_points": 1854,
+      "unique_seed_nodes": 1783,
+      "destination_snap_median_m": 17.10336763484242,
+      "destination_snap_p95_m": 35.532295640519635,
+      "reached_cells_within_60min": 6668,
+      "median_nearest_time_min": 10.506839607743734,
+      "p95_nearest_time_min": 35.901069524347335
+    },
+    {
+      "facility_layer": "primary_school",
+      "facility_points": 1951,
+      "unique_seed_nodes": 1894,
+      "destination_snap_median_m": 28.540090582887782,
+      "destination_snap_p95_m": 61.413059352820156,
+      "reached_cells_within_60min": 6668,
+      "median_nearest_time_min": 10.11972077852181,
+      "p95_nearest_time_min": 30.137148089705935
+    },
+    {
+      "facility_layer": "early_years",
+      "facility_points": 3524,
+      "unique_seed_nodes": 3389,
+      "destination_snap_median_m": 20.198455986802635,
+      "destination_snap_p95_m": 46.0656928139719,
+      "reached_cells_within_60min": 6668,
+      "median_nearest_time_min": 8.24698062960157,
+      "p95_nearest_time_min": 29.5818161587004
+    },
+    {
+      "facility_layer": "public_park",
+      "facility_points": 11194,
+      "unique_seed_nodes": 10574,
+      "destination_snap_median_m": 3.4182981246085804,
+      "destination_snap_p95_m": 18.483464327358444,
+      "reached_cells_within_60min": 6667,
+      "median_nearest_time_min": 7.398057753417282,
+      "p95_nearest_time_min": 25.967455256550714
+    },
+    {
+      "facility_layer": "leisure_centre",
+      "facility_points": 2432,
+      "unique_seed_nodes": 2340,
+      "destination_snap_median_m": 22.892981117517188,
+      "destination_snap_p95_m": 80.27965525867224,
+      "reached_cells_within_60min": 6639,
+      "median_nearest_time_min": 11.698236730272615,
+      "p95_nearest_time_min": 32.04123103674415
+    },
+    {
+      "facility_layer": "play_sports_ground",
+      "facility_points": 15549,
+      "unique_seed_nodes": 12654,
+      "destination_snap_median_m": 30.582589264100534,
+      "destination_snap_p95_m": 106.35637990390883,
+      "reached_cells_within_60min": 6672,
+      "median_nearest_time_min": 6.509230490644013,
+      "p95_nearest_time_min": 19.129537101480718
+    },
+    {
+      "facility_layer": "library",
+      "facility_points": 445,
+      "unique_seed_nodes": 435,
+      "destination_snap_median_m": 17.63039547721738,
+      "destination_snap_p95_m": 33.13048830227918,
+      "reached_cells_within_60min": 6603,
+      "median_nearest_time_min": 17.076634075399294,
+      "p95_nearest_time_min": 42.63057224362444
+    },
+    {
+      "facility_layer": "community_culture",
+      "facility_points": 2597,
+      "unique_seed_nodes": 2532,
+      "destination_snap_median_m": 16.57429369628678,
+      "destination_snap_p95_m": 39.58165559827265,
+      "reached_cells_within_60min": 6668,
+      "median_nearest_time_min": 12.08112190292195,
+      "p95_nearest_time_min": 33.43624814290322
+    },
+    {
+      "facility_layer": "daily_public_services",
+      "facility_points": 6337,
+      "unique_seed_nodes": 5667,
+      "destination_snap_median_m": 11.79534409316696,
+      "destination_snap_p95_m": 29.669766744911094,
+      "reached_cells_within_60min": 6671,
+      "median_nearest_time_min": 8.74984621800417,
+      "p95_nearest_time_min": 28.419937728719994
+    },
+    {
+      "facility_layer": "public_transport",
+      "facility_points": 22717,
+      "unique_seed_nodes": 21347,
+      "destination_snap_median_m": 8.585153097669483,
+      "destination_snap_p95_m": 30.735978077947188,
+      "reached_cells_within_60min": 6672,
+      "median_nearest_time_min": 4.188777873896184,
+      "p95_nearest_time_min": 18.68048189939158
+    }
+  ]
+}

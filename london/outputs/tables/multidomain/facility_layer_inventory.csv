@@ -1,0 +1,14 @@
+facility_layer,domain,analysis_scope,source_dataset,source_date,operational_definition,destination_points_buffer_3km,unique_source_records,unique_facility_ids
+gp_primary_care,basic_healthcare,main_9_domain,NHS Organisation Data Service,2026-05-31,active organisations with prescribing role RO76,1217,1217,1217
+pharmacy,basic_healthcare,main_9_domain,NHS Organisation Data Service,2026-05-31,active organisations with subtype RO182,1854,1854,1854
+community_culture,culture_community,main_9_domain,OpenStreetMap,2026-05-31,"community, social, arts, theatre, cinema, gallery and museum POIs",2597,2597,2597
+library,culture_community,main_9_domain,OpenStreetMap,2026-05-31,public library POIs,445,445,445
+daily_public_services,daily_public_services,main_9_domain,OpenStreetMap,2026-05-31,"post offices, banks/ATMs, public toilets, laundry and household-repair services",6337,6337,6337
+dining_social,dining_social,main_9_domain,OpenStreetMap,2026-05-31,"restaurants, cafes and bakeries",17159,17159,17159
+early_years,education_learning,main_9_domain,Ofsted childcare provider data,2026-06-30,"active non-domestic providers on the Early Years Register, excluding out-of-school-only care",3524,3524,3524
+primary_school,education_learning,main_9_domain,Department for Education GIAS,2026-08-08,open establishments with primary phase,1951,1951,1951
+public_park,green_public_space,main_9_domain,OS Open Greenspace,2026-05-31,pedestrian access points to Public Park Or Garden sites,11194,2149,11194
+public_transport,public_transport,main_9_domain,DfT NaPTAN,2026-08-09,"active London bus, rail, Underground, metro and tram access nodes",22717,22717,22717
+food_retail,shopping_supply,main_9_domain,OpenStreetMap,2026-05-31,"supermarket, convenience, grocery and greengrocer shops",7457,7457,7457
+leisure_centre,sports_recreation,main_9_domain,OpenStreetMap,2026-05-31,"sports, fitness and swimming centres",2432,2432,2432
+play_sports_ground,sports_recreation,main_9_domain,OpenStreetMap,2026-05-31,"publicly accessible pitches, playgrounds and tracks",15549,15549,15549

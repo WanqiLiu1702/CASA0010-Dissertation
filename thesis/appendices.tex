@@ -1,0 +1,352 @@
+\appendix
+
+\renewcommand{\chaptermark}[1]{\markboth{Appendix \thechapter.\ #1}{}}
+
+\chapter{Facility Definitions and Data Quality}\label{appendix:facility-data}
+
+This appendix records the complete service-layer inventory and the layer-level checks used before the 13 facility layers were aggregated into nine service domains.
+
+\section{Service-layer inventory}
+
+\scriptsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.125\textwidth}>{\columncolor{tablecolumn}\raggedright\arraybackslash}p{0.145\textwidth}>{\raggedright\arraybackslash}p{0.140\textwidth}>{\columncolor{tablecolumn}\raggedright\arraybackslash}p{0.275\textwidth}>{\centering\arraybackslash}p{0.080\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.080\textwidth}@{}}
+\caption{Service-layer inventory and operational definitions}\label{tab:appendix-service-inventory}\\
+\toprule
+\textbf{Domain} & \textbf{Layer} & \textbf{Source and date} & \textbf{Operational definition} & \textbf{Points} & \textbf{Sites} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Domain} & \textbf{Layer} & \textbf{Source and date} & \textbf{Operational definition} & \textbf{Points} & \textbf{Sites} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Basic healthcare & General practices & NHS Organisation Data Service (2026-05-31) & active organisations with prescribing role RO76 & 1,217 & 1,217 \\
+Basic healthcare & Community pharmacies & NHS Organisation Data Service (2026-05-31) & active organisations with subtype RO182 & 1,854 & 1,854 \\
+Culture and community & Community and cultural facilities & OpenStreetMap (2026-05-31) & community, social, arts, theatre, cinema, gallery and museum POIs & 2,597 & 2,597 \\
+Culture and community & Libraries & OpenStreetMap (2026-05-31) & public library POIs & 445 & 445 \\
+Daily public services & Daily public services & OpenStreetMap (2026-05-31) & post offices, banks and cash machines, public toilets, laundry and household-repair services & 6,337 & 6,337 \\
+Food and dining & Restaurants, cafés and bakeries & OpenStreetMap (2026-05-31) & restaurants, cafes and bakeries & 17,159 & 17,159 \\
+Education and learning & Early-years providers & Ofsted childcare provider data (2026-06-30) & active non-domestic providers on the Early Years Register, excluding out-of-school-only care & 3,524 & 3,524 \\
+Education and learning & Primary schools & Department for Education Get Information about Schools (2026-08-08) & open establishments with primary phase & 1,951 & 1,951 \\
+Green public space & Public parks & OS Open Greenspace (2026-05-31) & pedestrian access points to Public Park Or Garden sites & 11,194 & 2,149 \\
+Public transport & Public-transport access nodes & Department for Transport NaPTAN (2026-08-09) & active London bus, rail, Underground, metro and tram access nodes & 22,717 & 12,393 \\
+Shopping and supply & Food shops & OpenStreetMap (2026-05-31) & supermarket, convenience, grocery and greengrocer shops & 7,457 & 7,457 \\
+Sports and recreation & Leisure centres & OpenStreetMap (2026-05-31) & sports, fitness and swimming centres & 2,432 & 2,432 \\
+Sports and recreation & Outdoor recreation facilities & OpenStreetMap (2026-05-31) & publicly accessible pitches, playgrounds and tracks & 15,549 & 15,549 \\
+\end{longtable}
+\normalsize
+\noindent\textit{Note.} Destination counts refer to routed access points within the 3 km study buffer. Park entrances and public-transport access nodes were consolidated to site identifiers for facility-count outcomes. Three identifiers duplicated across the library and community/cultural layers were also consolidated, giving 3,039 distinct culture-and-community facilities from 3,042 routing locations.
+
+\section{Routing and data-quality checks}
+
+\scriptsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\columncolor{tablecolumn}\raggedright\arraybackslash}p{0.135\textwidth}>{\centering\arraybackslash}p{0.075\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.075\textwidth}>{\centering\arraybackslash}p{0.090\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.085\textwidth}>{\centering\arraybackslash}p{0.075\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.055\textwidth}@{}}
+\caption{Layer-level routing, snapping and quality-assurance checks}\label{tab:appendix-routing-qa}\\
+\toprule
+\textbf{Domain} & \textbf{Layer} & \textbf{Points} & \textbf{Sites} & \textbf{Median snap (m)} & \textbf{95th pct. snap (m)} & \textbf{Cells reached} & \textbf{QA status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Domain} & \textbf{Layer} & \textbf{Points} & \textbf{Sites} & \textbf{Median snap (m)} & \textbf{95th pct. snap (m)} & \textbf{Cells reached} & \textbf{QA status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Basic healthcare & General practices & 1,217 & 1,217 & 19.4 & 43.1 & 6,661 & Pass \\
+Basic healthcare & Community pharmacies & 1,854 & 1,854 & 17.1 & 35.5 & 6,668 & Pass \\
+Culture and community & Community and cultural facilities & 2,597 & 2,597 & 16.6 & 39.6 & 6,668 & Pass \\
+Culture and community & Libraries & 445 & 445 & 17.6 & 33.1 & 6,603 & Pass \\
+Daily public services & Daily public services & 6,337 & 6,337 & 11.8 & 29.7 & 6,671 & Pass \\
+Food and dining & Restaurants, cafés and bakeries & 17,159 & 17,159 & 12.0 & 27.1 & 6,666 & Pass \\
+Education and learning & Early-years providers & 3,524 & 3,524 & 20.2 & 46.1 & 6,668 & Pass \\
+Education and learning & Primary schools & 1,951 & 1,951 & 28.5 & 61.4 & 6,668 & Pass \\
+Green public space & Public parks & 11,194 & 2,149 & 3.4 & 18.5 & 6,667 & Pass \\
+Public transport & Public-transport access nodes & 22,717 & 12,393 & 8.6 & 30.7 & 6,672 & Pass \\
+Shopping and supply & Food shops & 7,457 & 7,457 & 13.7 & 29.7 & 6,671 & Pass \\
+Sports and recreation & Leisure centres & 2,432 & 2,432 & 22.9 & 80.3 & 6,639 & Pass \\
+Sports and recreation & Outdoor recreation facilities & 15,549 & 15,549 & 30.6 & 106.4 & 6,672 & Pass \\
+\end{longtable}
+\normalsize
+\noindent\textit{Note.} The 95th-percentile column reports destination snap distance. Cells reached reports origins returned by the 4,800 m search over the destination connector and network path, before the origin connector was added. The quality-assurance status combines file, geometry, identifier, study-buffer and domain-mapping checks.
+
+\chapter{Accessibility Sensitivity Analysis}\label{appendix:sensitivity}
+
+The tables below report the complete numerical comparisons for the threshold, within-domain rule and population representation described in Section 3.6.3.
+
+\section{Walking-time threshold}
+
+\small
+\begin{longtable}{@{}>{\centering\arraybackslash}p{0.250\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.240\textwidth}>{\centering\arraybackslash}p{0.280\textwidth}@{}}
+\caption{Complete nine-domain coverage at alternative walking-time thresholds}\label{tab:appendix-thresholds}\\
+\toprule
+\textbf{Threshold (minutes)} & \textbf{Grid cells (\%)} & \textbf{Allocated population (\%)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Threshold (minutes)} & \textbf{Grid cells (\%)} & \textbf{Allocated population (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+10 & 26.0 & 48.3 \\
+15 & 54.8 & 80.3 \\
+20 & 73.7 & 94.0 \\
+\end{longtable}
+\normalsize
+
+\section{Within-domain coverage rule}
+
+\scriptsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.150\textwidth}>{\columncolor{tablecolumn}\raggedright\arraybackslash}p{0.190\textwidth}>{\centering\arraybackslash}p{0.125\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.130\textwidth}>{\centering\arraybackslash}p{0.125\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.135\textwidth}@{}}
+\caption{Domain coverage under at-least-one and all-constituent rules}\label{tab:appendix-strict-domain-rule}\\
+\toprule
+\textbf{Domain} & \textbf{Constituent layers} & \textbf{At least one: cells (\%)} & \textbf{At least one: population (\%)} & \textbf{All constituents: cells (\%)} & \textbf{All constituents: population (\%)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Domain} & \textbf{Constituent layers} & \textbf{At least one: cells (\%)} & \textbf{At least one: population (\%)} & \textbf{All constituents: cells (\%)} & \textbf{All constituents: population (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Shopping and supply & Food shops & 78.7 & 96.3 & 78.7 & 96.3 \\
+Food and dining & Restaurants, cafés and bakeries & 79.9 & 95.1 & 79.9 & 95.1 \\
+Basic healthcare & General practices; Community pharmacies & 72.3 & 94.1 & 56.6 & 83.2 \\
+Education and learning & Primary schools; Early-years providers & 82.8 & 97.8 & 68.7 & 91.7 \\
+Green public space & Public parks & 81.7 & 94.9 & 81.7 & 94.9 \\
+Sports and recreation & Leisure centres; Outdoor recreation facilities & 91.1 & 98.8 & 62.9 & 80.4 \\
+Culture and community & Libraries; Community and cultural facilities & 67.1 & 87.8 & 35.9 & 57.7 \\
+Daily public services & Daily public services & 77.1 & 94.6 & 77.1 & 94.6 \\
+Public transport & Public-transport access nodes & 92.0 & 99.3 & 92.0 & 99.3 \\
+\textbf{Complete nine-domain coverage} & All 13 facility layers & \textbf{54.8} & \textbf{80.3} & \textbf{26.6} & \textbf{48.3} \\
+\end{longtable}
+\normalsize
+\noindent\textit{Note.} For single-layer domains the two rules are identical. The strict rule changes only the four domains constructed from two constituent facility layers. The final row reports the share meeting all nine domain conditions simultaneously under each rule.
+
+\section{Population representation}
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.390\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.170\textwidth}>{\centering\arraybackslash}p{0.200\textwidth}>{\columncolor{tablecolumn}\raggedright\arraybackslash}p{0.100\textwidth}@{}}
+\caption{Accessibility outcomes under grid-cell and allocated-population summaries}\label{tab:appendix-population-representation}\\
+\toprule
+\textbf{Outcome} & \textbf{Equal grid-cell mean} & \textbf{Weighted population mean} & \textbf{Unit} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Outcome} & \textbf{Equal grid-cell mean} & \textbf{Weighted population mean} & \textbf{Unit} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Domains reachable within 15 minutes & 7.23 & 8.59 & domains \\
+Equal-domain mean walking time & 11.31 & 7.18 & minutes \\
+Distinct facilities reachable within 15 minutes & 99.00 & 167.46 & facilities \\
+\end{longtable}
+\normalsize
+
+\chapter{Model Specification and Spatial Diagnostics}\label{appendix:model-diagnostics}
+
+This appendix documents contextual model comparisons, full spatial-error estimates, multicollinearity checks and residual spatial diagnostics supporting Sections 3.6 and 4.3. The spatial validation geometry is shown in Figure~\ref{fig:spatial-block-validation}.
+
+\section{Context-variable specifications}
+
+\begin{figure}[htbp]
+
+\centering
+
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{media/appendix_c_2_model_specification_performance.png}
+
+\caption[Out-of-fold performance across model specifications]{Pooled five-fold spatial-block out-of-fold performance across the core morphology model, three single-context extensions and the full-context model. Dashed vertical lines mark the core-model value for each accessibility outcome.}
+
+\label{fig:appendix-model-specifications}
+
+\end{figure}
+
+\scriptsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.250\textwidth}>{\columncolor{tablecolumn}\raggedright\arraybackslash}p{0.180\textwidth}>{\centering\arraybackslash}p{0.230\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.245\textwidth}@{}}
+\caption{Out-of-fold performance across the five model specifications}\label{tab:appendix-model-performance}\\
+\toprule
+\textbf{Specification} & \textbf{Outcome} & \textbf{Cell R-squared / RMSE / MAE} & \textbf{Population-weighted R-squared / RMSE / MAE} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Specification} & \textbf{Outcome} & \textbf{Cell R-squared / RMSE / MAE} & \textbf{Population-weighted R-squared / RMSE / MAE} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Core morphology & Domains reached & 0.785 / 1.25 / 0.81 & 0.623 / 0.71 / 0.40 \\
++ functional diversity & Domains reached & 0.796 / 1.21 / 0.78 & 0.633 / 0.70 / 0.38 \\
++ town-centre distance & Domains reached & 0.784 / 1.25 / 0.80 & 0.626 / 0.71 / 0.39 \\
++ income deprivation & Domains reached & 0.789 / 1.24 / 0.80 & 0.629 / 0.71 / 0.40 \\
+Full context model & Domains reached & 0.796 / 1.21 / 0.78 & 0.638 / 0.70 / 0.38 \\
+Core morphology & Mean walking time & 0.803 / 3.29 / 2.04 & 0.765 / 1.68 / 1.24 \\
++ functional diversity & Mean walking time & 0.819 / 3.15 / 1.89 & 0.802 / 1.54 / 1.12 \\
++ town-centre distance & Mean walking time & 0.812 / 3.21 / 2.01 & 0.773 / 1.65 / 1.20 \\
++ income deprivation & Mean walking time & 0.803 / 3.29 / 2.02 & 0.770 / 1.66 / 1.22 \\
+Full context model & Mean walking time & 0.831 / 3.04 / 1.85 & 0.810 / 1.51 / 1.10 \\
+Core morphology & Reachable facilities & 0.738 / 66.06 / 34.32 & 0.707 / 82.42 / 52.19 \\
++ functional diversity & Reachable facilities & 0.717 / 68.65 / 34.17 & 0.692 / 84.54 / 52.24 \\
++ town-centre distance & Reachable facilities & 0.762 / 62.92 / 32.36 & 0.734 / 78.60 / 49.04 \\
++ income deprivation & Reachable facilities & 0.754 / 64.03 / 32.94 & 0.710 / 82.04 / 50.30 \\
+Full context model & Reachable facilities & 0.755 / 63.83 / 31.69 & 0.720 / 80.66 / 48.57 \\
+\end{longtable}
+\normalsize
+\noindent\textit{Note.} RMSE and MAE retain the outcome units: domains, minutes or facilities. Population metrics use allocated population as the observation weight; model fitting remains at grid-cell level.
+
+\section{Full spatial-error estimates}
+
+\scriptsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.175\textwidth}>{\columncolor{tablecolumn}\raggedright\arraybackslash}p{0.255\textwidth}>{\centering\arraybackslash}p{0.100\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.085\textwidth}>{\centering\arraybackslash}p{0.165\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.065\textwidth}@{}}
+\caption{Standardised spatial-error estimates for the core morphology specification}\label{tab:appendix-spatial-error-coefficients}\\
+\toprule
+\textbf{Outcome} & \textbf{Term} & \textbf{Coefficient} & \textbf{Standard error} & \textbf{95\% confidence interval} & \textbf{p} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Outcome} & \textbf{Term} & \textbf{Coefficient} & \textbf{Standard error} & \textbf{95\% confidence interval} & \textbf{p} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Domains reached & Intercept & -0.004 & 0.026 & -0.055 to 0.047 & 0.885 \\
+Domains reached & Population density (log) & 0.290 & 0.023 & 0.245 to 0.335 & <0.001 \\
+Domains reached & Building coverage ratio & -0.018 & 0.009 & -0.036 to 0.000 & 0.047 \\
+Domains reached & Topological segment length (log) & 0.020 & 0.009 & 0.003 to 0.037 & 0.023 \\
+Domains reached & Local network reach, 800 m (log) & 0.457 & 0.015 & 0.429 to 0.486 & <0.001 \\
+Domains reached & Spatial error lambda & 0.810 & 0.013 & 0.785 to 0.835 & <0.001 \\
+Mean walking time & Intercept & 0.003 & 0.016 & -0.029 to 0.035 & 0.849 \\
+Mean walking time & Population density (log) & -0.259 & 0.019 & -0.295 to -0.222 & <0.001 \\
+Mean walking time & Building coverage ratio & -0.152 & 0.009 & -0.169 to -0.134 & <0.001 \\
+Mean walking time & Topological segment length (log) & 0.011 & 0.005 & 0.000 to 0.021 & 0.042 \\
+Mean walking time & Local network reach, 800 m (log) & -0.516 & 0.008 & -0.533 to -0.500 & <0.001 \\
+Mean walking time & Spatial error lambda & 0.754 & 0.012 & 0.730 to 0.777 & <0.001 \\
+Reachable facilities & Intercept & -0.007 & 0.028 & -0.062 to 0.047 & 0.788 \\
+Reachable facilities & Population density (log) & 0.233 & 0.019 & 0.196 to 0.271 & <0.001 \\
+Reachable facilities & Building coverage ratio & 0.036 & 0.007 & 0.022 to 0.049 & <0.001 \\
+Reachable facilities & Topological segment length (log) & 0.023 & 0.008 & 0.008 to 0.038 & 0.002 \\
+Reachable facilities & Local network reach, 800 m (log) & 0.473 & 0.011 & 0.451 to 0.495 & <0.001 \\
+Reachable facilities & Spatial error lambda & 0.874 & 0.011 & 0.852 to 0.896 & <0.001 \\
+\end{longtable}
+\normalsize
+\noindent\textit{Note.} Predictors and modelled outcomes were standardised before spatial-error estimation. The spatial-error parameter is reported as lambda.
+
+\section{Collinearity and spatial diagnostics}
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\columncolor{tablecolumn}\raggedright\arraybackslash}p{0.450\textwidth}>{\centering\arraybackslash}p{0.100\textwidth}@{}}
+\caption{Variance inflation factors across model specifications}\label{tab:appendix-vif}\\
+\toprule
+\textbf{Specification} & \textbf{Predictor} & \textbf{VIF} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Specification} & \textbf{Predictor} & \textbf{VIF} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Core morphology & Population density (log) & 2.13 \\
+Core morphology & Building coverage ratio & 1.72 \\
+Core morphology & Topological segment length (log) & 1.16 \\
+Core morphology & Local network reach, 800 m (log) & 2.36 \\
++ functional diversity & Population density (log) & 2.24 \\
++ functional diversity & Building coverage ratio & 1.90 \\
++ functional diversity & Topological segment length (log) & 1.16 \\
++ functional diversity & Local network reach, 800 m (log) & 2.47 \\
++ functional diversity & POI functional diversity (Shannon) & 1.94 \\
++ town-centre distance & Population density (log) & 2.66 \\
++ town-centre distance & Building coverage ratio & 1.77 \\
++ town-centre distance & Topological segment length (log) & 1.16 \\
++ town-centre distance & Local network reach, 800 m (log) & 2.43 \\
++ town-centre distance & Distance to nearest town centre (log) & 2.20 \\
++ income deprivation & Population density (log) & 2.24 \\
++ income deprivation & Building coverage ratio & 1.72 \\
++ income deprivation & Topological segment length (log) & 1.18 \\
++ income deprivation & Local network reach, 800 m (log) & 2.37 \\
++ income deprivation & Income deprivation score (2025) & 1.12 \\
+Full context model & Population density (log) & 2.91 \\
+Full context model & Building coverage ratio & 1.94 \\
+Full context model & Topological segment length (log) & 1.19 \\
+Full context model & Local network reach, 800 m (log) & 2.52 \\
+Full context model & POI functional diversity (Shannon) & 1.96 \\
+Full context model & Distance to nearest town centre (log) & 2.26 \\
+Full context model & Income deprivation score (2025) & 1.15 \\
+\end{longtable}
+\normalsize
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}>{\columncolor{tablecolumn}\raggedright\arraybackslash}p{0.390\textwidth}>{\centering\arraybackslash}p{0.125\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.125\textwidth}@{}}
+\caption{Global Moran's I for outcomes and residual series}\label{tab:appendix-moran}\\
+\toprule
+\textbf{Outcome} & \textbf{Series} & \textbf{Moran's I} & \textbf{p} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Outcome} & \textbf{Series} & \textbf{Moran's I} & \textbf{p} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Domains reached & Spatial-block OOF deficit & 0.326 & 0.001 \\
+Domains reached & Modelled outcome & 0.766 & 0.001 \\
+Domains reached & Spatial-error raw residual & 0.511 & 0.001 \\
+Domains reached & Spatial-error filtered residual & -0.026 & 0.001 \\
+Mean walking time & Spatial-block OOF deficit & 0.376 & 0.001 \\
+Mean walking time & Modelled outcome & 0.790 & 0.001 \\
+Mean walking time & Spatial-error raw residual & 0.417 & 0.001 \\
+Mean walking time & Spatial-error filtered residual & -0.015 & 0.016 \\
+Reachable facilities & Spatial-block OOF deficit & 0.621 & 0.001 \\
+Reachable facilities & Modelled outcome & 0.840 & 0.001 \\
+Reachable facilities & Spatial-error raw residual & 0.640 & 0.001 \\
+Reachable facilities & Spatial-error filtered residual & -0.029 & 0.001 \\
+\end{longtable}
+\normalsize
+\noindent\textit{Note.} All p-values were estimated using 999 permutations.
+
+\chapter{Service-Domain Predictive Performance}\label{appendix:domain-performance}
+
+This appendix reports the complete service-domain predictive comparison underlying the cross-domain deficit analysis in Section 4.4.
+
+\section{Domain-level out-of-fold performance}
+
+\begin{figure}[htbp]
+
+\centering
+
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{media/appendix_d_1_domain_predictive_performance.png}
+
+\caption[Service-domain out-of-fold predictive performance]{Five-fold spatial-block out-of-fold R-squared for the nine service-domain walking-time models. Circles show grid-cell performance and squares show performance after weighting observations by allocated population.}
+
+\label{fig:appendix-domain-performance}
+
+\end{figure}
+
+\clearpage
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.300\textwidth}>{\columncolor{tablecolumn}\centering\arraybackslash}p{0.290\textwidth}>{\centering\arraybackslash}p{0.305\textwidth}@{}}
+\caption{Service-domain out-of-fold predictive performance}\label{tab:appendix-domain-performance}\\
+\toprule
+\textbf{Domain} & \textbf{Cell R-squared / RMSE / MAE} & \textbf{Population-weighted R-squared / RMSE / MAE} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Domain} & \textbf{Cell R-squared / RMSE / MAE} & \textbf{Population-weighted R-squared / RMSE / MAE} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Shopping and supply & 0.703 / 4.84 / 3.28 & 0.586 / 2.78 / 2.05 \\
+Food and dining & 0.594 / 5.28 / 3.71 & 0.480 / 3.32 / 2.42 \\
+Basic healthcare & 0.766 / 4.99 / 3.53 & 0.582 / 3.22 / 2.44 \\
+Education and learning & 0.698 / 4.54 / 2.99 & 0.563 / 2.54 / 1.91 \\
+Green public space & 0.514 / 5.80 / 4.13 & 0.298 / 3.81 / 2.87 \\
+Sports and recreation & 0.452 / 5.30 / 3.74 & 0.384 / 3.34 / 2.49 \\
+Culture and community & 0.693 / 5.54 / 4.10 & 0.526 / 4.00 / 3.08 \\
+Daily public services & 0.622 / 5.21 / 3.67 & 0.502 / 3.29 / 2.45 \\
+Public transport & 0.508 / 4.39 / 2.67 & 0.405 / 2.07 / 1.51 \\
+\end{longtable}
+\normalsize
+\noindent\textit{Note.} All domain models use a Gamma family with log link. RMSE and MAE are in minutes and refer to capped within-domain mean walking time.

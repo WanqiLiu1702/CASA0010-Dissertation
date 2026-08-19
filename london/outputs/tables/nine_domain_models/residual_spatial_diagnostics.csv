@@ -1,0 +1,13 @@
+outcome,residual_type,moran_i,p_value_permutation,z_sim,permutations
+domain_count,spatial_cv_deficit_residual,0.32649198076354885,0.001,51.01956912399459,999
+domain_count,raw_modelled_outcome,0.7655623576511885,0.001,118.81267071610107,999
+domain_count,spatial_error_raw_residual,0.5110638063791261,0.001,76.5175024283785,999
+domain_count,spatial_error_filtered_residual,-0.025503799863515118,0.001,-3.8684429033638708,999
+mean_time,spatial_cv_deficit_residual,0.3756258638528349,0.001,59.10785696348392,999
+mean_time,raw_modelled_outcome,0.7896015339651665,0.001,125.78505441911415,999
+mean_time,spatial_error_raw_residual,0.41655585996628147,0.001,65.76131434374015,999
+mean_time,spatial_error_filtered_residual,-0.014913953226273983,0.016,-2.375874542940267,999
+facility_count,spatial_cv_deficit_residual,0.6206966927634049,0.001,99.47292200802275,999
+facility_count,raw_modelled_outcome,0.8400621241852196,0.001,134.44814492720025,999
+facility_count,spatial_error_raw_residual,0.6403640960252209,0.001,97.33555064038818,999
+facility_count,spatial_error_filtered_residual,-0.028894338111058043,0.001,-4.499932138579294,999

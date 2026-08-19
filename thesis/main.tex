@@ -1,0 +1,1279 @@
+\documentclass[12pt,oneside]{book}
+
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{fontspec}
+\setmainfont[
+  Path=fonts/,
+  UprightFont=lmroman12-regular.otf,
+  BoldFont=lmroman12-bold.otf,
+  ItalicFont=lmroman12-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf
+]{LM Roman 12}
+\setmathfont[Path=fonts/]{latinmodern-math.otf}
+
+\usepackage[letterpaper,left=3.5cm,right=3.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[none]{hyphenat}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\usepackage[table]{xcolor}
+\definecolor{tablecolumn}{RGB}{242,242,242}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{%
+  \rowcolors{3}{tablecolumn}{white}%
+  \providecommand{\columncolor}[2][]{}%
+}
+\makeatletter
+\@addtoreset{figure}{section}
+\@addtoreset{table}{section}
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\usepackage{footnote}
+\makesavenoteenv{longtable}
+\usepackage[width=\textwidth]{caption}
+\captionsetup{font=normalsize,labelfont=normalfont,labelsep=period,justification=centering,singlelinecheck=false}
+\setlength\LTcapwidth{\textwidth}
+\setlength\abovecaptionskip{6pt}
+\setlength\belowcaptionskip{6pt}
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter.\ #1}{}}
+
+\makeatletter
+\renewcommand*{\l@figure}{\@dottedtocline{1}{1.5em}{3.6em}}
+\renewcommand*{\l@table}{\@dottedtocline{1}{1.5em}{3.6em}}
+\makeatother
+
+\usepackage{hyperref}
+\renewcommand*{\theHfigure}{\theHsection.\arabic{figure}}
+\renewcommand*{\theHtable}{\theHsection.\arabic{table}}
+\usepackage{bookmark}
+\usepackage{xurl}
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={XeTeX via Tectonic},
+  pdftitle={Beyond the 15-Minute Threshold: Urban Morphology and Everyday-Service Accessibility in London},
+  pdfauthor={Wanqi Liu}
+}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{3}
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.14\textheight}
+\begin{minipage}{0.86\textwidth}
+\centering
+Beyond the 15-Minute Threshold: How Far Can Urban Morphology Explain Everyday-Service Accessibility in London?
+\end{minipage}
+
+\vspace{1.2cm}
+Wanqi Liu
+
+\vspace{0.55cm}
+CASA0010 Dissertation
+
+\vspace{0.55cm}
+Supervisor: Maarten Vanhoof
+
+\vspace{0.75cm}
+\begin{minipage}{0.72\textwidth}
+\centering
+This dissertation is submitted in partial fulfilment of the requirements for the MSc in the Centre for Advanced Spatial Analysis, Bartlett Faculty of the Built Environment, UCL.
+\end{minipage}
+
+\vspace{0.55cm}
+Word count: 10,645
+
+\vspace{0.55cm}
+August 2026
+\end{center}
+\end{titlepage}
+
+\frontmatter
+\hypersetup{pageanchor=true}
+
+\chapter*{Abstract}
+\markboth{Abstract}{}
+The 15-minute city offers a clear benchmark for proximity whose spatial variation can be described through service completeness, walking burden and nearby facility choice. This study develops an integrated framework for these three dimensions and examines how far urban morphology accounts for their distribution. Thirteen facility layers were grouped into nine equally weighted everyday-service domains and evaluated through pedestrian-network routing from 6,672 500 m grid cells representing 9.09 million residents across Greater London. Spatial-error modelling and five-fold spatial-block validation assessed associations with population density, building coverage, street grain and local walking-network reach.
+
+All nine domains were reachable within 15 minutes from 54.8\% of grid cells and by 80.3\% of residents, revealing a marked difference between grid-cell and population summaries. At least two facilities in every domain were reachable by 62.2\% of residents, showing that complete service coverage can coexist with limited local choice. Local walking-network reach was the strongest and most consistent morphological correlate, followed by population density, whereas street-segment length contributed little. The core models predicted accessibility in held-out areas of London, with out-of-fold \(R^2\) values ranging from 0.738 to 0.803. Deficit analysis showed that coverage and walking-time shortfalls occurred across more grid cells, whereas deficits in nearby choice were more concentrated among residents.
+
+The findings conceptualise proximity as a multidimensional urban capacity. Urban morphology provides a recurrent structural basis for accessibility, while service provision determines how fully this capacity is realised. Combining service completeness, travel burden, nearby choice and deficit geography can support more targeted proximity planning.
+
+\chapter*{Declaration}
+\markboth{Declaration}{}
+I hereby declare that this dissertation is all my own original work and that all sources have been acknowledged. It is 10,645 words in length.
+
+\noindent August 2026
+
+\chapter*{Acknowledgements}
+\markboth{Acknowledgements}{}
+I would like to thank my supervisor, Maarten Vanhoof, for his guidance, thoughtful feedback and encouragement throughout this dissertation. I am also grateful to the CASA teaching team and my classmates for the ideas and discussions that supported this work. Finally, I thank my family and friends for their patience and support throughout the year.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Abbreviations}
+\markboth{Abbreviations}{}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Term & Abbreviation \\
+\midrule
+Generalised linear model & GLM \\
+General practice & GP \\
+Greater London Authority & GLA \\
+Lower Layer Super Output Area & LSOA \\
+Mean absolute error & MAE \\
+National Public Transport Access Nodes & NaPTAN \\
+OpenStreetMap & OSM \\
+Out-of-fold & OOF \\
+Point of interest & POI \\
+Root mean squared error & RMSE \\
+Variance inflation factor & VIF \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\mainmatter
+
+\chapter{Introduction}\label{chapter:1}
+
+Accessibility concerns the opportunities that residents can reach at a given travel cost (Hansen, 1959; Geurs and van Wee, 2004). It shifts planning attention from the aggregate supply of facilities to the spatial relationship between residents and everyday destinations. The 15-minute city translates this perspective into a neighbourhood planning objective: residents should be able to reach the services needed in daily life within about 15 minutes by walking or cycling (Moreno et al., 2021). This dissertation examines its walking dimension in London. Pedestrian accessibility varies substantially among neighbourhoods (Vale and Lopes, 2023), shaping the time and effort required for routine activities and the spatial distribution of urban opportunities.
+
+Neighbourhood service accessibility reflects service distribution and urban morphology: land use locates residents and opportunities, while transport connections determine the separation between them (Geurs and van Wee, 2004). Urban morphology here means the spatial organisation and intensity of population, buildings and streets (Dovey and Pafka, 2020). Population concentration provides a local user base for services (Dempsey, Brown and Bramley, 2012). Building patterns organise how residents and destinations occupy land (Dovey and Pafka, 2014). Street grain and pedestrian networks shape route directness and walking catchments (Ewing and Cervero, 2010). Together, these features connect service provision to neighbourhood walking conditions.
+
+Many 15-minute-city assessments use a time threshold to record whether selected services are reachable (Papadopoulos, Sdoukopoulos and Politis, 2023). Neighbourhoods meeting the same threshold can still differ in destination quantity and service variety (Vale and Lopes, 2023). Continuous walking time represents journey burden beyond the cut-off (Ermagun, Janatabadi and Witlox, 2025). Wang, Tsoi and Loo (2025) compare access to multiple nearby opportunities and examine relationships with urban form. The research gap is a unified analysis that compares service coverage, walking time and the number of nearby facilities within the same service system, estimates their conditional associations with urban morphology, evaluates predictive performance in held-out parts of London and locates remaining accessibility deficits.
+
+In response to this research gap, the central research question is: How does access to everyday services vary across London, how strongly is this variation associated with urban morphology, and where is observed accessibility lower than predicted? Answering this question identifies locations with incomplete service coverage, longer mean walking times or fewer nearby facilities and connects them to priorities in service provision, pedestrian connections and coordinated urban development.
+
+The study examines 6,672 500 m grid cells within the Greater London administrative boundary, representing 9.09 million residents. A facility is a physical destination where a service is available. The facilities are organised into nine service domains, each representing a broad category of everyday need. Service completeness is the number of domains in which at least one facility can be reached within a 15-minute walk; complete nine-domain coverage means that all nine meet this condition. Equal-domain mean walking time first averages the nearest-facility times of the constituent layers within each domain and then gives all nine domains equal weight. Nearby choice is the number of distinct facilities reachable within 15 minutes. Pedestrian-network routing constructs these outcomes. Spatial-error models estimate conditional associations with urban morphology, while five-fold spatial-block validation evaluates predictive performance in held-out grid cells and identifies locations where observed accessibility is lower than predicted. Grid-cell summaries report the share of analysis cells in each condition, while population-weighted summaries report the share of allocated residents represented.
+
+Chapter 2 reviews accessibility measurement, everyday-service selection and relationships between urban morphology and pedestrian access. Chapter 3 describes the study area, data and methods. Chapter 4 presents London-wide and service-domain results, urban-morphology associations and accessibility deficits. Chapter 5 discusses the implications for proximity planning, urban morphology and service provision. Chapter 6 draws together the findings and answers the research question.
+
+\chapter{Literature Review}\label{chapter:2}
+
+This chapter reviews the literature needed to answer three connected questions: how neighbourhood service accessibility should be measured, which everyday services should be included, and how relationships with urban morphology should be evaluated across space. Sections 2.1 and 2.2 establish the accessibility measures and service-domain framework. Section 2.3 develops the explanatory role of urban morphology, Section 2.4 considers spatial modelling and validation, and Section 2.5 brings these elements together in the research gap and analytical framework.
+
+\section{Measuring multidimensional accessibility}\label{accessibility-measurement-functional-coverage-walking-time-and-facility-choice}
+
+Accessibility matters to urban planning because it asks whether residents can reach the activities and services that organise daily life. Handy and Niemeier (1997) identify it as an important metropolitan characteristic and a recurring transport and land-use planning goal. Hansen (1959) formalised accessibility as the potential for interaction between origins and destinations, relating opportunity to the separation required to reach it. Geurs and van Wee (2004) define it as the extent to which land-use and transport systems enable people to reach activities or destinations. Its distribution also raises equity questions about access to key destinations (Pereira, Schwanen and Banister, 2017). This definition underpins the dissertation: services are the opportunities, the pedestrian network defines the effort of reaching them, and urban morphology helps explain spatial differences across London.
+
+Nearest-opportunity time records the first option, cumulative measures count opportunities within a set travel-time limit, and distance-decay measures reduce the weight assigned as travel time increases (Geurs and van Wee, 2004). Páez, Scott and Morency (2012) distinguish positive measures that describe existing accessibility from normative measures defined against a desired standard. The 15-minute city uses a 15-minute travel-time threshold to assess local access. Its empirical meaning depends on the selected origins, facilities, modes, speeds, thresholds and aggregation rules (Papadopoulos, Sdoukopoulos and Politis, 2023). Threshold results can direct planning towards populations below an agreed level (Ryan and Martens, 2023).
+
+Across several service domains, coverage progresses from a few services to all selected services. Vale and Lopes (2023) distinguish the quantity of reachable destinations from the variety of services reached. Counting the service domains reached shows partial and complete coverage and identifies the services contributing to incomplete coverage.
+
+Continuous walking time preserves differences in walking burden on both sides of the threshold. Ermagun, Janatabadi and Witlox (2025) use minute-denominated service access in Chicago to reveal spatial and social differences compressed by dichotomous classification. Bruno et al. (2024) combine category-specific accessibility times in their Proximity Time measure. Mean walking time across service domains consequently represents the average travel burden involved in reaching a set of everyday services.
+
+Facility counts describe the volume of nearby provision. Areas with the same service coverage can contain different numbers of destinations within those domains. Vale and Lopes (2023) compare total destinations with service variety, and Wang, Tsoi and Loo (2025) compare access to one and three opportunities per facility type. The number of distinct facilities reachable within 15 minutes indicates how many local alternatives are available. Combined with domain count and mean walking time, it distinguishes service completeness, average walking burden and nearby facility choice.
+
+The analysis divides Greater London into 6,672 500 m grid cells and assigns one representative pedestrian-network origin to each cell. Potential pedestrian accessibility means the services reachable from each origin under common walking assumptions and is therefore a place-based measure. Population-weighted coverage reports the share of allocated residents in each condition; grid-cell coverage reports the share of analysis cells (Vale and Lopes, 2023).
+
+\section{Selecting and defining everyday service domains}\label{selecting-and-defining-everyday-functional-domains}
+
+Facility layers and service domains describe different levels of neighbourhood accessibility: general practices, pharmacies, schools and libraries are individual destination types, while related layers are grouped according to the everyday services they provide. The meaning of a 15-minute city assessment depends on the walking-time threshold, the destinations included and their organisation. Empirical service lists vary with urban context, policy purpose and data availability (Papadopoulos, Sdoukopoulos and Politis, 2023). Vale and Lopes (2023) distinguish a broad set of daily destinations, while Thornton et al. (2022) organise individual facility layers into broader neighbourhood domains. Grouping facilities into service domains preserves distinctions among daily needs and permits consistent comparison when domains contain different numbers of layers. Table~\ref{tab:service-domain-rationale} summarises the nine domains used in this dissertation.
+
+{\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.17}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.23}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.42}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.18}}@{}}
+\caption[Everyday service domains and their accessibility rationale]{Everyday service domains, constituent facility layers and accessibility rationale.}\label{tab:service-domain-rationale}\\
+\toprule\noalign{}
+\textbf{Service domain} & \textbf{Facility layers represented} & \textbf{Everyday role and accessibility rationale} & \textbf{Supporting literature} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\textbf{Service domain} & \textbf{Facility layers represented} & \textbf{Everyday role and accessibility rationale} & \textbf{Supporting literature} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Shopping and supply & Supermarkets, convenience shops, grocery shops and greengrocers & Supports household purchasing of food and essential goods. It is separated from prepared-food destinations because the activities serve different daily purposes. & Wang, Tsoi and Loo (2025) \\
+Food and dining & Restaurants, cafes and bakeries & Represents prepared food and eating out, distinguishing dining trips from household provisioning. & Vale and Lopes (2023) \\
+Basic healthcare & General practices; community pharmacies & Covers first-contact healthcare and access to community medicines. The two layers share a primary-care role but have different provision and coverage patterns. & Todd et al. (2015) \\
+Education and learning & Primary schools; early-years providers & Covers recurring education and childcare destinations commonly planned within neighbourhood walking catchments. & Páez, Scott and Morency (2012); Thornton et al. (2022) \\
+Green public space & Public parks & Provides open settings for outdoor activity, recreation and contact with urban nature. Distance, size and quality form distinct dimensions of park access. & Rigolon (2016) \\
+Sports and recreation & Leisure centres; pitches, playgrounds and tracks & Covers physical activities requiring dedicated spaces or equipment, distinguishing them from general access to public parks. & Thornton et al. (2022); Ren et al. (2026) \\
+Culture and community & Libraries; community and cultural facilities & Supports learning, community activity and cultural participation through locally accessible social and cultural infrastructure. & Thornton et al. (2022); Brook (2016) \\
+Daily public services & Post offices; banking, public toilets, laundry and household-support services & Covers routine administrative, financial and practical tasks that residents may need to complete locally. & Ren et al. (2026) \\
+Public transport & Bus, rail, Underground and tram access nodes & Represents the walking connection from residential origins to entry points for the wider urban transport network. & Ren et al. (2026) \\
+\end{longtable}
+}
+
+The resulting nine-domain framework specifies the service system whose accessibility is measured. Differences within this common framework can then be related to local population density, building coverage, street grain and walking-network extent.
+
+\section{Urban morphology, street networks and service accessibility}\label{urban-morphology-street-networks-and-service-accessibility}
+
+Accessibility across everyday-service domains reflects both the distribution of opportunities and the travel cost of reaching them. Land use locates residents and services, while the transport network connects origins and destinations (Handy and Niemeier, 1997; Geurs and van Wee, 2004). At the neighbourhood scale, density concentrates potential users and destinations, functional mix brings different activities together, and street networks shape pedestrian connections (Dovey and Pafka, 2020). These relationships provide the basis for examining population and building intensity, street grain and local network extent alongside service completeness, walking burden and facility choice.
+
+Urban morphology may be represented through intensity, physical form and network structure, with indicators selected for the analytical scale and research question (Moudon, 1997; Fleischmann, Romice and Porta, 2021). This study uses a neighbourhood-scale framework in which population and building concentration represent urban intensity, while street grain and local pedestrian-network extent represent network structure.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.17}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.26}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.17}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.20}}@{}}
+\caption{Main urban-form indicators and their position in this study}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Indicator or category}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Common measures}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Main characteristic represented}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Key literature}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Role in this study}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Indicator or category}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Common measures}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Main characteristic represented}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Key literature}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Role in this study}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Population and activity intensity & Population, residential, employment or activity density & Concentration of people and activity per unit area & Dovey and Pafka (2014); Song and Knaap (2004) & Core: population density \\
+Building intensity and form & Building coverage, floor-area ratio, storeys, height and volume & Ground occupation and three-dimensional development intensity & Berghauser Pont and Haupt (2007) & Core: building coverage ratio \\
+Street grain & Segment length, block area and street density & Fineness of street and block structure & Song and Knaap (2004); Boeing (2018) & Core: mean topological segment length \\
+Street connectivity and local extent & Intersection density, node degree, Reach and network centrality & Network relations and locally accessible extent & Peponis, Bafna and Zhang (2008); Sevtsuk and Mekonnen (2012) & Core: local network extent \\
+Functional mix & Land-use entropy, use shares and POI diversity & Spatial combination of uses and activities & Dovey and Pafka (2017) & Context: functional diversity \\
+Centrality and polycentric structure & Centre distance, hierarchy, number and spatial distribution & Location of urban opportunities relative to the centre system & Greater London Authority (2021) & Context: distance to the nearest town centre \\
+Deprivation & Income deprivation & Area-level socioeconomic conditions associated with service accessibility & Todd et al. (2015) & Context: income deprivation \\
+\end{longtable}
+
+\subsection*{Core morphology indicators}
+
+Population density expresses the concentration of residents per unit area and represents the population dimension of urban intensity (Dovey and Pafka, 2014). Denser neighbourhoods can provide a larger local user base for services: residents of denser areas in five British cities used nearby services more frequently (Dempsey, Brown and Bramley, 2012), and Bruno et al. (2024) identify population density as an important source of within-city variation in basic-service accessibility.
+
+Building coverage measures the share of land occupied by building footprints and represents ground-level built intensity. It complements population density because residential concentration and ground occupation are not equivalent. Similar floor-space intensity can arise from higher coverage with fewer storeys or lower coverage with more storeys (Berghauser Pont and Haupt, 2007). Measuring the two variables separately distinguishes the concentration of residents from the spatial continuity of the built footprint.
+
+Street grain describes how finely the street network is divided. Mean segment length and block scale distinguish fine- from coarse-grained fabrics; shorter segments generally accompany smaller blocks and a denser subdivision of routes (Song and Knaap, 2004; Boeing, 2018). Because segment length does not itself measure how routes connect, street grain is examined separately from local network extent.
+
+Local pedestrian-network extent measures how much continuous street space can be reached within a stated network distance. Peponis, Bafna and Zhang (2008) define Reach as the total street length covered by paths from a point within a network threshold, while Sevtsuk and Mekonnen (2012) apply related measures to walkable destinations. Areas with similar mean segment lengths can have different local extents because their routes connect differently. Greater local extent enlarges the pedestrian search space in which services may be reached.
+
+\subsection*{Contextual dimensions}
+
+Functional mix describes the spatial combination of land uses and activities. Mixed use can shorten distances between activities and support walking (Dovey and Pafka, 2017). Functional diversity therefore enters the contextual layer as a measure of neighbourhood activity composition, separate from the core variables describing population, buildings and streets.
+
+Centrality locates neighbourhoods within an urban system of centres. The London Plan identifies a hierarchy of town centres, including local centres that provide retail, services and social infrastructure for nearby communities (Greater London Authority, 2021). Distance to the nearest town centre is therefore used to represent each grid cell\textquotesingle s position within London\textquotesingle s polycentric centre system. Access to general practices and community pharmacies in England varies with deprivation (Todd et al., 2015), so income deprivation enters the model comparisons as a socioeconomic contextual variable. These core and contextual variables provide the explanatory framework evaluated spatially in the next section.
+
+\section{Spatial evaluation of urban morphology and accessibility}\label{spatial-evaluation-of-urban-morphologyaccessibility-relationships}
+
+Evaluating urban morphology and accessibility involves four connected questions: which relationships hold across London, whether model errors remain spatially dependent, how well the fitted models predict geographically separated areas, and where local prediction errors occur. Páez and Scott (2004) identify spatial association and spatial heterogeneity as central issues in urban transport and land-use research. Accessibility studies use multivariable and spatial regression to estimate relationships across a study area (Wang and Chen, 2015; Gao et al., 2021). Spatial-validation studies evaluate predictions in geographically separated observations (Pohjankukka et al., 2017; Crosby, Damoulas and Jarvis, 2019).
+
+Global multivariable models form the starting point of this pathway. Different dimensions of urban morphology tend to co-occur, and multivariable analysis compares their conditional relationships with accessibility while holding other spatial conditions constant. Wang and Chen (2015), for example, include built-environment and socioeconomic factors when comparing job accessibility by transport mode across metropolitan Columbus. Such models establish the direction and relative strength of associations between urban form and different accessibility outcomes.
+
+Accessibility often varies continuously across neighbouring areas because nearby origins share destination and network environments. Wang, Han and de Vries (2019) find positive spatial autocorrelation in walking, cycling and driving accessibility and relate it to shared transport infrastructure. A spatial-error model represents residual dependence associated with unobserved geographical processes (Anselin, 1988). Gao et al. (2021) show that accounting for this structure can change coefficient estimates and reduce residual autocorrelation. Residual spatial dependence therefore motivates the spatial-error specification used to estimate morphology--accessibility associations.
+
+Accounting for spatial dependence improves relationship estimation, while geographic validation evaluates predictions in spatially separated areas. Ordinary random cross-validation can place nearby observations with similar spatial conditions in both training and test sets, producing optimistic estimates of predictive performance. Spatially structured folds provide a more demanding geographic test (Pohjankukka et al., 2017). Crosby, Damoulas and Jarvis (2019) further show that validation design can change both estimated performance and model ranking. These studies motivate the grouped spatial-block validation applied in Chapter 3.
+
+Mapping out-of-fold prediction errors shows where observed accessibility is above or below predictions generated for cells that were excluded from model fitting. Their magnitude and sign identify the geography of accessibility deficits and positive deviations. Comparing these maps across outcomes and service domains shows whether discrepancies are shared across several services or concentrated in particular domains. Together, these steps connect conditional associations, residual spatial dependence, prediction in held-out areas and mapped local deficits.
+
+\section{Research gap and integrated analytical framework}\label{research-gap-and-integrated-analytical-framework}
+
+A key gap in the existing literature is the incomplete connection between accessibility measurement, urban-morphology explanation and spatial evaluation. Fifteen-minute-city studies vary substantially in service categories, origins, travel modes, travel speeds and time thresholds, limiting comparability across assessments (Papadopoulos, Sdoukopoulos and Politis, 2023; Carvalho et al., 2025). Recent studies have begun to connect threshold coverage or continuous travel time with multiple nearby opportunities and urban form (Bruno et al., 2024; Wang, Tsoi and Loo, 2025). These advances raise a further integrated question: when service completeness, average walking burden and nearby facility counts are measured with consistent service definitions, origins and pedestrian networks, how do their associations with urban morphology compare, how well do the fitted models predict held-out areas, and where do local accessibility deficits remain? The research gap therefore concerns an integrated evaluation of conditional morphology--accessibility associations, geographic predictive performance and the local deviations that remain after London-wide modelled patterns are accounted for.
+
+Together, the literature links service completeness, walking burden and nearby choice to core morphology variables and contextual conditions. The analysis maps these outcomes, estimates morphology associations, tests predictions in held-out areas and locates out-of-fold deficits. Chapter 3 translates this framework into the London study design, measures and models.
+
+\chapter{Methodology}\label{chapter:3}
+
+This chapter translates the research question into the London analytical design. Sections 3.1--3.3 define the ethical scope, study area and data preparation; Sections 3.4--3.6 construct the accessibility and urban-morphology measures and set out the modelling, spatial validation and sensitivity analysis.
+
+\section{Ethics}\label{ethics}
+
+This study used secondary spatial data from official or openly available sources. The analysis contained 500 m grid cells and aggregate population records. All datasets were handled under their providers\textquotesingle{} published licences, with source, date and licensing recorded in the project data registry.
+
+The measures represent potential geographic access under common assumptions about the pedestrian network. Affordability, service capacity, quality, perceived safety, individual need and realised use require additional evidence. Regression estimates describe conditional associations across the current cross-section. Out-of-fold deficit maps show where observed accessibility differs from model predictions. Reporting presents grid-cell and population summaries separately and includes sensitivity results for the main analytical choices.
+
+\clearpage
+\section{Research Design and Study Area}\label{research-design-and-study-area}
+
+This study used a cross-sectional spatial design to compare accessibility and urban morphology among 6,672 London grid cells within one contemporary analytical frame. Cross-sectional refers to comparison among places rather than change over time; spatial refers to a common 500 m geography, pedestrian-network accessibility and explicit evaluation of spatial dependence and prediction across held-out areas. The design followed three linked stages (Figure 3.2.4). First, the London study frame, allocated population, 13 facility layers, pedestrian network and urban-morphology variables were prepared at the grid-cell scale. Second, network routing at 80 m per minute generated facility-layer walking times, which were aggregated into nine equally weighted service domains and three accessibility outcomes: domains reachable within 15 minutes, equal-domain mean walking time and distinct facilities reachable within 15 minutes. Third, the analysis compared London-wide patterns and differences among service domains, fitted generalised linear and spatial-error models for each outcome, evaluated five-fold spatial-block out-of-fold predictions, and examined aggregate and cross-domain deficits.
+
+Greater London comprises 32 London boroughs and the City of London, giving 33 local authorities. Its polycentric town-centre system (Greater London Authority, 2021) and internal variation in population concentration, built form and pedestrian-network structure provide an appropriate setting in which to examine relationships between urban morphology and service accessibility. The main estimates, explanatory models and local spatial analysis used grid cells within the Greater London administrative boundary; borough classifications supplied the descriptive summaries in Section 4.4.
+
+The spatial framework comprised 6,672 500 m grid cells intersecting the Greater London administrative boundary and approximately 9.09 million residents allocated by polygon overlap. One representative network origin was assigned to each cell, linking the nine-domain accessibility outcomes to population, urban morphology and contextual variables by cell identifier. A 3 km buffer outside the boundary retained nearby destinations and pedestrian-network connections, while all reported London outcomes and modelled cells remained inside the administrative boundary. Processing used the British National Grid (EPSG:27700). Section 3.3 details the grid, population allocation and origins; Figures 3.2.1--3.2.3 map the service inputs.
+
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{media/fig_3_2_1_service_domains_1_to_3.png}
+\caption[Shopping, dining and healthcare service inputs across London]{Spatial distribution of the first three service-domain inputs across London: (A) shopping and supply; (B) food and dining; and (C) basic healthcare. The solid outer line marks the Greater London administrative boundary, borough boundaries are shown in grey and the dashed line marks the 3 km service and network buffer. Points represent facility locations.}
+\label{fig:service-domains-1-to-3}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{media/fig_3_2_2_service_domains_4_to_6.png}
+\caption[Education, green-space and recreation service inputs across London]{Spatial distribution of the next three service-domain inputs across London: (A) education and learning; (B) green public space; and (C) sports and recreation. The solid outer line marks the Greater London administrative boundary, borough boundaries are shown in grey and the dashed line marks the 3 km service and network buffer. Points represent facility locations; public parks are shown as site polygons, with pedestrian entrances used for routing.}
+\label{fig:service-domains-4-to-6}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{media/fig_3_2_3_service_domains_7_to_9.png}
+\caption[Culture, public-service and public-transport inputs across London]{Spatial distribution of the final three service-domain inputs across London: (A) culture and community; (B) daily public services; and (C) public transport. The solid outer line marks the Greater London administrative boundary, borough boundaries are shown in grey and the dashed line marks the 3 km service and network buffer. Points represent facility or access locations; public-transport access nodes were consolidated to stop or station sites for facility counts.}
+\label{fig:service-domains-7-to-9}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{media/image26.png}
+\caption[Research design and analytical workflow]{Research design and analytical workflow. Network routing from 6,672 London grid-cell origins connected 13 facility layers, which were aggregated into nine equally weighted service domains. The three accessibility outcomes were analysed through the four Results stages: London-wide accessibility; differences among service domains and nearby facility choice; morphology models and spatial prediction; and spatial and cross-domain deficits.}
+\label{fig:research-workflow}
+\end{figure}
+\clearpage
+
+\section{Data Sources and Preparation}\label{data-sources-and-preparation}
+
+\subsection{External Data Sources}\label{external-data-sources}
+
+This study combined official statistics, public-sector directories and open geospatial data to construct London\textquotesingle s population framework, 13 facility layers nested within nine service domains, the pedestrian network, urban-morphology indicators and contextual variables. Table 3.3.1 inventories the externally obtained datasets. The grid, processed network, domain aggregations, accessibility outcomes and model-ready variables were derived within the study and are described in the following methodology subsections.
+
+The external inputs came from different reference periods. Population used the 2024 LSOA estimates, income deprivation used the 2025 release, and service, network and physical-form inputs used the dataset releases or source snapshots obtained in 2026. These inputs were spatially harmonised to provide a cross-sectional representation of London at the 500 m grid-cell scale.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2139}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2012}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2641}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3207}}@{}}
+\caption{External datasets used in the London analysis}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Source}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Information Extracted}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Application/Process}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Dataset}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Source}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Information Extracted}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Application/Process}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+London Borough Boundaries & Greater London Authority (2026a) & Local-authority names, codes and boundary polygons & Dissolve the Greater London administrative boundary; clip the 500 m grid; produce borough summaries \\
+2021 LSOA Boundaries and 2024 Population Estimates & Office for National Statistics (2021, 2025) & LSOA codes, boundary polygons and 2024 population estimates & Allocate population to 500 m cells by polygon overlap; calculate population density and population weights \\
+OpenStreetMap & OpenStreetMap contributors (2026) & Pedestrian ways and access attributes; building footprints; tagged points of interest for shopping, dining, sports, culture and daily public services & Construct the pedestrian network; populate seven facility layers across five domains; derive street, building and POI diversity indicators \\
+General Practice Organisation Data & NHS England (2026) & Organisation codes, names, operational status, prescribing roles and postcodes & Select active general practices with prescribing role RO76 and locate them using postcode coordinates \\
+Community Pharmacy Organisation Data & NHS England (2026) & Organisation codes, names, operational status, organisation types and postcodes & Select active community pharmacies with organisation subtype RO182 and locate them using postcode coordinates \\
+OS Open Greenspace & Ordnance Survey (2026b) & Greenspace function, site boundaries, site identifiers, access-point locations and access types & Select public parks; use pedestrian entrances for network routing and park-site identifiers to consolidate facility counts \\
+Get Information about Schools (GIAS) & Department for Education (2026) & Establishment unique reference numbers (URNs), names, status, educational phase, type and coordinates & Select open primary-phase establishments and construct the primary-school facility layer \\
+Childcare Providers and Inspections & Ofsted (2026) & Provider URNs, names, status, type, subtype, Early Years Register flag and postcode & Select active early-years provision on non-domestic premises, excluding out-of-school-only care; locate providers using postcode coordinates \\
+National Public Transport Access Nodes (NaPTAN) & Department for Transport (2026) & NaPTAN stop identifiers, names, status, stop types and coordinates & Select active bus, rail, Underground/metro and tram access nodes for the public-transport facility layer \\
+Code-Point Open & Ordnance Survey (2026a) & Full postcodes, eastings and northings & Geocode general practices, community pharmacies and early-years providers \\
+Town Centre Boundaries & Greater London Authority (2026b) & Centre names, classifications and boundary polygons & Measure distance to the nearest GLA town centre and whether a cell lies within a centre, representing polycentric context \\
+English Indices of Deprivation 2025 & Ministry of Housing, Communities and Local Government (2025) & Income-deprivation scores and deciles for 2021 LSOAs & Aggregate income deprivation to 500 m cells for the contextual model comparisons \\
+\end{longtable}
+
+\subsection{Spatial Framework and Population Allocation}\label{spatial-framework-and-population-allocation}
+
+All spatial data were projected to the British National Grid (EPSG:27700) and linked through a 500 m square grid, providing a common metric basis for distance and area calculations and a consistent unit for accessibility, population, urban morphology and contextual variables. Squares overlapping the Greater London administrative boundary by more than 1 m² were clipped to the boundary and retained, producing 6,672 analytical cells; their clipped areas were used wherever area entered a calculation. Facilities and the pedestrian network were retained within a 3 km buffer around the boundary to preserve nearby destinations and network connections. Each cell was represented by a point located within its clipped geometry and connected to the nearest retained pedestrian-network node, establishing one network origin per cell.
+
+The 2024 LSOA population estimates were allocated to the grid by area-weighted interpolation. Let \(P_z\) denote the population of LSOA \(z\), \(A_{iz}\) the area of its intersection with cell \(i\), and \(A_z\) the total area of the LSOA. The allocated population \(P_i\) in each grid cell was calculated as:
+
+\[P_i = \sum_z P_z\,\frac{A_{iz}}{A_z}\]
+
+This allocation assumes a uniform population distribution within each LSOA. The resulting cell populations were used as weights for population-weighted accessibility summaries, while unweighted summaries described the distribution across the 6,672 cells. Population density was calculated from allocated population and the clipped area of each cell. Let \(A_{i}\) denote the clipped cell area in square metres and \(D_{i}\) the resulting population per square kilometre:
+
+\[D_{i} = \frac{P_{i}}{\frac{A_{i}}{10^{6}}}\]
+
+\subsection{Facility and Pedestrian-Network Preparation}\label{facility-and-pedestrian-network-preparation}
+
+The facility preparation applied the spatial frame in Section 3.3.2 to 13 standardised routing layers nested within the nine service domains defined in Section 2.2. Each layer used British National Grid point geometry and a common schema for facility identifier, layer, domain, source record and routing location. The 94,433 destinations within London and the 3 km buffer passed checks for coordinate reference system, geometry validity, buffer containment, identifier uniqueness and domain assignment.
+
+Source-specific filters selected facilities corresponding to each domain. The health layers comprised active general practices with NHS England Organisation Data Service prescribing role RO76 and active community pharmacies with subtype RO182. Education comprised open primary-phase establishments and active non-domestic providers on the Early Years Register, omitting childminders, home childcarers and out-of-school-only provision. NaPTAN supplied active bus, rail, Underground/metro and tram access nodes. The OSM extraction selected the retail, dining, sports, cultural and daily-service features listed in Table 3.3.2 and removed records explicitly tagged as private or inactive. Table 3.3.2 summarises the operational composition and spatial representation of the nine domains.
+
+Appendix~\ref{appendix:facility-data} reports the complete layer inventory and routing quality-assurance checks.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2108}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3328}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4564}}@{}}
+\caption{Operational composition and spatial representation of the nine service domains}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Service domain}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Constituent facility layers}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Routing destinations and counting unit}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Service domain}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Constituent facility layers}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Routing destinations and counting unit}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Shopping and supply & Food shops & 7,457 supermarkets, convenience shops, grocery shops and greengrocers; one source record per facility \\
+Food and dining & Restaurants, cafes and bakeries & 17,159 OSM locations; one source record per facility \\
+Basic healthcare & General practices; community pharmacies & 1,217 GP locations and 1,854 pharmacy locations; provider organisation codes retained \\
+Education and learning & Primary schools; early-years providers & 1,951 schools and 3,524 providers; establishment and provider identifiers retained \\
+Green public space & Public parks & 11,194 pedestrian entrances linked to 2,149 park sites; entrances used for routing and site identifiers for counts \\
+Sports and recreation & Leisure centres; pitches, playgrounds and tracks & 2,432 leisure-centre locations and 15,549 outdoor sport and recreation locations \\
+Culture and community & Libraries; community and cultural facilities & 3,042 routing locations representing 3,039 distinct facilities after cross-layer consolidation \\
+Daily public services & Post offices, banking, toilets, laundry and household-support services & 6,337 OSM locations; one source record per facility \\
+Public transport & Bus, rail, Underground/metro and tram access nodes & 22,717 NaPTAN access nodes; 12,393 grouped stop or station sites used for facility counts \\
+\end{longtable}
+
+Point facilities retained their source coordinates, and polygonal OSM facilities used an interior point. OSM records were deduplicated by facility layer, object type and identifier; distinct registered providers at the same address remained separate records. Park entrances were linked to site identifiers, and NaPTAN access nodes were grouped by standardised stop or station name and 200 m spatial clustering. Routing used these access points, and facility counts used the consolidated park and transport sites.
+
+The pedestrian network was extracted from the 2026 England OSM snapshot, retaining London and adjacent areas within the 3 km buffer. Walkable streets, paths, footways, steps and pedestrian spaces were retained. Motorways, proposed or construction ways, access-restricted links, driveways and parking aisles were removed. Consecutive OSM nodes formed an undirected graph whose edges were weighted by metric length, and the largest connected component formed the routing network. Cell origins and facility destinations were linked to their nearest retained nodes, and the origin and destination connector distances were carried forward into the network travel-time calculation.
+
+\section{Accessibility Measurement}\label{accessibility-measurement}
+
+\subsection{Network Walking-Time Calculation}\label{network-walking-time-calculation}
+
+Network walking times were calculated from the 6,672 grid-cell origins to the nearest destination in each of the 13 facility layers. Each layer was routed separately on the undirected, length-weighted pedestrian graph described in Section 3.3.3. A multi-source Dijkstra search (Dijkstra, 1959) was seeded from the snapped destination nodes, using the shortest destination connector where several access points shared a node, and returned the minimum distance to each origin reached within the search limit.
+
+The total walking time combined the origin connector, the shortest network path and the destination connector. In the equation, \(i\) indexes grid-cell origins, \(\ell\) indexes facility layers, \(\mathcal J_\ell\) is the set of destinations in layer \(\ell\), and \(j\) indexes its members; \(n\) represents a snapped network node, \(c\) a connector distance in metres and \(d_{\mathcal G}\) the shortest-path distance on graph \(\mathcal G\). The nearest walking time was calculated as:
+
+\[T_{i\ell} = \frac{c_i + \min_{j \in \mathcal J_\ell}\left[d_{\mathcal G}(n_i,n_j)+c_j\right]}{80}\]
+
+The study applied the same walking speed of 80 m per minute (4.8 km/h) to every origin. The multi-source search used a 4,800 m cutoff for the destination connector and network path, corresponding to 60 minutes at this speed; the origin connector was then added to the returned distance. The output contained one nearest-time field for every grid-cell and facility-layer combination, together with audit records for destination counts, snapped nodes, connector distances and the number of origins reached. Times were stored in minutes and linked to the spatial grid by cell identifier.
+
+Facility counts required all destinations within 15 minutes rather than only the nearest destination in each layer. A separate single-source Dijkstra search was therefore run from every grid-cell origin over the network distance remaining after its origin connector. Destination connectors were then added, facilities with a total route of no more than 1,200 m were retained, and repeated park entrances or public-transport access nodes were consolidated by site identifier.
+
+\subsection{Aggregation from Facility Layers to Service Domains}\label{aggregation-from-facility-layers-to-functional-domains}
+
+The 13 layer-level times were aggregated into the nine service domains listed in Table 3.3.2. Five domains contained one facility layer and inherited its nearest time directly. Basic healthcare, education and learning, sports and recreation, and culture and community each contained two layers. Let \(L_d\) denote the set of facility layers assigned to domain \(d\). For the threshold measure, the nearest domain time was the shortest of the constituent-layer times:
+
+\[T_{id}^{\min} = \min_{\ell \in L_d}T_{i\ell}\]
+
+An indicator took the value one when the nearest domain time from origin \(i\) was 15 minutes or less and zero otherwise:
+
+\[C_{id} = \mathbf{1}\!\left\{T_{id}^{\min} \leq 15\right\}\]
+
+Continuous aggregation used every constituent layer. Each facility-layer time was capped at 60 minutes, and a layer with no destination reached within the search limit received the same 60-minute value. The mean time for each domain was calculated as:
+
+\[\overline{T}_{id} = \frac{1}{|L_d|}\sum_{\ell \in L_d}\min(T_{i\ell},60)\]
+
+The layer times were therefore aggregated once within each domain, and each of the nine domain measures contributed one unit to the cross-domain calculations. The cell-level output retained the constituent-layer times, domain-specific nearest times, 15-minute indicators and domain mean times. These fields form the inputs to the accessibility outcomes defined in Section 3.4.3.
+
+\subsection{Construction of Accessibility Outcomes}\label{construction-of-accessibility-outcomes}
+
+The primary threshold outcome was the number of service domains reachable within a 15-minute walk. The nine domain indicators defined in Section 3.4.2 were summed for each origin. The resulting integer ranged from zero to nine, with a value of nine identifying complete nine-domain coverage. The same domain times were evaluated at 10 and 20 minutes for the threshold comparison reported in Section 4.1. At 15 minutes, the measure was calculated as:
+
+\[K_{i} = \sum_{d = 1}^{9}C_{id}\]
+
+Equal-domain mean walking time represented average walking burden across the complete service basket. The constituent-layer mean for each domain was averaged across the nine domains, so that every domain contributed the same weight. The measure retained minutes and ranged from zero to 60 under the capped-time rule defined in Section 3.4.2:
+
+\[M_i = \frac{1}{9}\sum_{d=1}^{9}\overline{T}_{id}\]
+
+Nearby facility choice was measured from the distinct domain-classified facilities reachable within 15 minutes. Let \(\mathcal O_{id}^{15}\) denote the set of facilities reachable from origin \(i\) in domain \(d\) within 15 minutes. Summing the set sizes produced the total facility count, while a second measure counted the domains containing at least two reachable facilities. Park entrances and public-transport access nodes were consolidated to the site identifiers described in Section 3.3.3; the remaining layers used their retained unique facility identifiers:
+
+\[F_i = \sum_{d=1}^{9}|\mathcal O_{id}^{15}|\]
+
+\[B_i = \sum_{d=1}^{9}\mathbf{1}\!\left\{|\mathcal O_{id}^{15}|\geq 2\right\}\]
+
+The equal-domain distance-decay score gave greater weight to shorter walking times. Let \(T_{i\ell}^{*}=\min(T_{i\ell},60)\) denote the capped nearest time for facility layer \(\ell\). Each capped time was converted using a 10-minute half-life, so a 10-minute time scored 50 and a 20-minute time scored 25. Layer scores were averaged within their assigned domains, followed by an equal mean across the nine domains. Under the 60-minute cap, the resulting cell-level score ranged from 1.56 to 100:
+
+\[S_{i\ell} = 100\exp\left[-\ln(2)\frac{T_{i\ell}^{*}}{10}\right]\]
+
+\[Q_i = \frac{1}{9}\sum_{d=1}^{9}\frac{1}{|L_d|}\sum_{\ell \in L_d}S_{i\ell}\]
+
+Descriptive summaries used both grid-cell and population denominators. Unweighted summaries assigned equal weight to the 6,672 grid cells, and population-weighted summaries used the allocated 2024 population of each cell. The three modelled outcomes were domains reached, equal-domain mean walking time and total reachable facility count; the number of domains with at least two facilities and the distance-decay score were used descriptively. All five measures remained linked to the urban-morphology variables through the unique cell identifier. Table 3.4.1 summarises their construction and analytical role.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{media/image41.png}
+\caption[Construction of the accessibility outcomes]{Construction of the accessibility outcomes. Hollow circles and squares show constituent-layer times. Reading the four two-layer domains from top to bottom, circle/square pairs identify GP/community pharmacy, primary school/early-years provider, leisure centre/outdoor recreation facility and library/community or cultural facility; single-layer domains use a circle. Blue circles show the nearest domain time and orange diamonds the domain mean. The right panel shows facilities within 15 minutes and domains with at least two facilities. The dashed line marks 15 minutes, and grey shading identifies travel times within the threshold.}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2108}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3883}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1442}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2567}}@{}}
+\caption{Accessibility measures derived from the nine service domains}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Measure}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Construction}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Unit or range}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Analytical use}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Measure}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Construction}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Unit or range}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Analytical use}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Domains reachable within 15 minutes & Sum of the nine domain indicators meeting the 15-minute threshold & 0--9 domains & Service completeness \\
+Equal-domain mean walking time & Mean constituent-layer time within each domain, followed by the equal mean of nine domains & Minutes, 0--60 & Average walking burden \\
+Distinct facilities reachable within 15 minutes & Sum of distinct facility-site identifiers reached across the nine domains & Facility count & Nearby facility choice \\
+Domains with at least two facilities & Count of domains containing two or more distinct facilities within 15 minutes & 0--9 domains & Breadth of nearby choice \\
+Equal-domain distance-decay score & Exponential layer scores with a 10-minute half-life, averaged within and then across domains & Score, 1.56--100 & Proximity-sensitive comparison \\
+\end{longtable}
+
+\section{Urban Morphology and Context Variables}\label{urban-morphology-and-context-variables}
+
+\subsection{Core Urban Morphology Variables}\label{core-urban-morphology-variables}
+
+Four core urban-morphology variables were calculated for the 6,672 clipped 500 m analysis cells: population density, building coverage ratio, mean topological street-segment length and local walking-network reach within 800 m. These measures represent residential intensity, the share of cell area occupied by buildings, pedestrian street grain and the amount of walkable network available around each origin. Each measure was linked to the accessibility outcomes by the unique cell identifier.
+
+Population density used the 2024 cell population allocated in Section 3.3.2 and divided it by the clipped cell area in square kilometres. Building coverage was calculated from OSM building polygons. Each footprint was intersected with the analysis cells, and its area within each cell was added to the cell total. Let \(A_i^{\mathrm{bldg}}\) denote the summed building-footprint area in cell \(i\) and \(A_i\) its clipped area. The building coverage ratio was calculated as:
+
+\[G_{i} = \frac{A_i^{\mathrm{bldg}}}{A_i}\]
+
+Street grain was measured from topological segments in the OSM pedestrian graph. Chains of degree-two nodes were collapsed into continuous segments between junctions or endpoints, with segment length equal to the sum of the constituent edge lengths. Each segment was assigned to every analysis cell that it intersected, and mean topological street-segment length was the arithmetic mean of the full lengths of those segments. Shorter values indicate a finer street grain with more frequent junctions, while longer values indicate a coarser grain.
+
+Local walking-network reach was calculated from the pedestrian-network node snapped to each cell origin. The 800 m network radius corresponds to 10 minutes at the study speed and represents the immediate pedestrian catchment around the origin. A shortest-path search identified all nodes within this network distance. Let \(\mathcal E_i(800)\) denote the unique graph edges whose two endpoints were both reached from origin \(i\). Their lengths were summed and converted to kilometres:
+
+\[R_i = \frac{1}{1000}\sum_{e \in \mathcal E_i(800)}\operatorname{length}(e)\]
+
+Figure 3.5.1 maps the four variables in their original units. Population density, mean topological street-segment length and local walking-network reach were transformed using log(1 + x) for modelling because their cell-level distributions were right-skewed. Building coverage remained a ratio. The four model predictors were subsequently standardised to a mean of zero and a standard deviation of one, allowing their coefficients to be compared on a common scale.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{media/image40.png}
+\caption[Core urban morphology variables across London]{Core urban morphology variables across London. (A) Population density. (B) Building coverage ratio. (C) Mean topological street-segment length. (D) Total walking-network length reachable within an 800 m network radius. All panels show the 500 m analysis grid within the London administrative boundary. Legends report raw measurement units; values at or above the upper endpoint share the final colour. The 20 km scale bar and north arrow in Panel D apply to all panels.}
+\end{figure}
+
+\subsection{Contextual Variables}\label{contextual-variables}
+
+Three additional variables characterised the functional, polycentric and socioeconomic context of each analysis cell: POI functional diversity, distance to the nearest GLA town centre and the 2025 income-deprivation score. They were calculated on the same 6,672-cell grid and joined to the accessibility and core urban-morphology measures by cell identifier.
+
+POI functional diversity was calculated from OSM points of interest located within each cell, following the functional-mix formulation of Dovey and Pafka (2017). Counts were assigned to six categories: food and drink, education, culture and leisure, civic services, transport, and office and work. Retail and healthcare categories were excluded from this measure. Let \(p_{ik}\) denote category \(k\)\textquotesingle s share of the qualifying POIs in cell \(i\). Shannon diversity was calculated as:
+
+\[H_{i} = -\sum_{k = 1}^{6}p_{ik}\ln(p_{ik}), \qquad 0\ln(0)=0\]
+
+The diversity value was set to zero in cells containing no qualifying POIs and increased as POIs were distributed more evenly across a larger set of categories. The untransformed Shannon index entered the contextual model specifications after standardisation.
+
+Polycentric position was represented by distance from each cell\textquotesingle s representative point to the nearest polygon in the GLA Town Centre Boundaries dataset. Cells inside a town-centre polygon received a distance of zero; all other distances were calculated in British National Grid metres and converted to kilometres. The model used log(1 + distance) before standardisation.
+
+Socioeconomic context used the income score from the English Indices of Deprivation 2025. The score was joined to 2021 LSOAs and allocated to each 500 m cell with the same population-density and intersection-area weights used for the population estimates in Section 3.3.2. The nine zero-population cells without a population weight received the score of the nearest LSOA. Higher values indicate a larger income-deprived share.
+
+The four urban-morphology variables formed the core predictor specification. Expanded specifications added each contextual variable separately, followed by a specification containing all three. Every predictor was standardised within its model specification. Table 3.5.1 summarises the cell-level construction, raw unit and model treatment of the seven variables.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1941}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4171}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1331}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2556}}@{}}
+\caption{Urban-morphology and contextual variables used in the analysis}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variable}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Operational definition}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Raw unit}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Model treatment}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Variable}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Operational definition}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Raw unit}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Model treatment}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Population density & Allocated 2024 population divided by clipped cell area & People per km² & Core; log(1 + x), then standardised \\
+Building coverage ratio & Summed OSM building-footprint intersection area divided by clipped cell area & Ratio, 0--1 & Core; standardised \\
+Mean topological street-segment length & Mean full length of collapsed topological segments intersecting the cell & Metres & Core; log(1 + x), then standardised \\
+Local network reach within 800 m & Total unique walking-edge length connecting nodes reached within 800 m & Kilometres & Core; log(1 + x), then standardised \\
+POI functional diversity & Shannon entropy across six OSM POI categories within the cell & Shannon index & Context; standardised \\
+Distance to nearest GLA town centre & Distance from the cell representative point to the nearest town-centre polygon & Kilometres & Context; log(1 + x), then standardised \\
+Income deprivation score (2025) & Population-weighted 2021 LSOA income-deprivation score allocated to the cell & Rate, 0--1 & Context; standardised \\
+\end{longtable}
+
+\section{Statistical Modelling and Spatial Evaluation}\label{statistical-modelling-and-spatial-evaluation}
+
+\subsection{Models for the Three Accessibility Outcomes}\label{outcome-specific-models-and-model-specifications}
+
+Statistical modelling linked the three accessibility outcomes defined in Section 3.4.3 to the urban-morphology and contextual variables in Section 3.5 for all 6,672 grid cells. Separate models were fitted for the number of domains reachable within 15 minutes, equal-domain mean walking time and the number of distinct facilities reachable within 15 minutes. The four urban-morphology variables formed the core specification. Three expanded specifications added POI functional diversity, distance to the nearest GLA town centre and income deprivation individually, and the full-context specification included all three contextual variables.
+
+A generalised linear model was selected for each outcome according to its measurement scale and distribution. For accessibility outcome \(Y_i\) in cell \(i\), let \(\mathbf X_i=(X_{i1},\ldots,X_{iq})\) contain the \(q\) predictors and let \(g(\cdot)\) denote the link function. The shared linear predictor was:
+
+\[g\!\left(\mathbb E[Y_i\mid \mathbf X_i]\right) = \alpha + \sum_{j=1}^{q}\beta_jX_{ij}\]
+
+The domain count was expressed as the proportion of nine reachable domains and fitted as a nine-trial binomial response with a logit link. Equal-domain mean walking time was fitted with a Gamma distribution and log link; all observed values were strictly positive, with a minimum of 1.74 minutes. Facility count was fitted with a negative-binomial distribution and log link; its dispersion parameter was estimated from the observed mean and variance. Predicted means were returned as continuous expected values on the 0--9 domain-count, minute and non-negative facility-count scales.
+
+Predictor transformations followed Section 3.5, and the values entering each specification were standardised to a mean of zero and a standard deviation of one. Variance inflation factors were calculated for every specification. The three GLMs generated fitted values and out-of-fold predictions, while the core spatial-error models described in Section 3.6.2 provided the standardised association estimates. Table 3.6.1 summarises the response and model scales for the three outcomes.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2041}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2052}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1697}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2185}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2024}}@{}}
+\caption{Models and analytical scales for the three accessibility outcomes}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Accessibility outcome}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Response scale}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{GLM family and link}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Spatial-error response}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Prediction scale}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Accessibility outcome}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Response scale}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{GLM family and link}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Spatial-error response}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Prediction scale}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Domains reachable within 15 minutes & 0--9 domains; successes in nine trials & Binomial; logit & Standardised domain count & Expected domains, continuous 0--9 \\
+Equal-domain mean walking time & Positive minutes, capped at 60 & Gamma; log & Standardised log(minutes) & Minutes, capped at 60 \\
+Distinct facilities reachable within 15 minutes & Non-negative facility count & Negative binomial; log & Standardised log(1 + count) & Expected facility count, continuous \(\geq 0\) \\
+\end{longtable}
+
+\subsection{Spatial Dependence, Geographic Validation and Accessibility Deficits}\label{spatial-dependence-geographic-validation-and-residual-evaluation}
+
+Spatial dependence was represented by a row-standardised Queen-contiguity matrix \(\mathbf W\), with cells treated as neighbours when they shared an edge or vertex. Global Moran\textquotesingle s I with 999 random permutations measured spatial autocorrelation in each modelled outcome and in the corresponding residuals. For coefficient estimation, the core four-predictor specification was fitted with a heteroskedasticity-robust generalised-method-of-moments spatial-error model (Anselin, 1988; Arraiz et al., 2010):
+
+\[\mathbf y=\alpha\mathbf 1+\mathbf X\boldsymbol{\beta}+\mathbf u,
+\qquad
+\mathbf u=\lambda\mathbf W\mathbf u+\boldsymbol{\varepsilon}\]
+
+In this expression, \(\mathbf y\) is the modelled accessibility outcome, \(\alpha\) is the intercept, \(\mathbf X\) contains the four core urban-morphology predictors, \(\beta\) is the coefficient vector, \(\mathbf W\) is the spatial-weights matrix, \(\mathbf u\) is the spatially dependent error vector, \(\lambda\) measures dependence in that error and \(\varepsilon\) is the remaining disturbance. Domain count entered on its observed scale, mean walking time was log-transformed and facility count was transformed using log(1 + count); each modelled outcome and all predictors were then standardised. The spatial-error estimates therefore express the conditional association for a one-standard-deviation change in each predictor, with 95\% confidence intervals calculated from the model standard errors. Moran\textquotesingle s I was recalculated for the raw and spatially filtered residuals to assess the remaining global spatial structure.
+
+Geographic predictive performance was evaluated using five spatial blocks, following the principle of separating training and test observations geographically (Pohjankukka et al., 2017; Crosby, Damoulas and Jarvis, 2019). Block membership was generated by k-means clustering of the standardised easting and northing of each grid-cell representative point with k = 5, random seed 42 and 50 initialisations. In each grouped cross-validation iteration, four blocks formed the training set and the remaining block formed the test set (Figure~\ref{fig:spatial-block-validation}). Predictor standardisation was estimated from the training cells and applied to the held-out block before refitting the relevant GLM. This procedure was repeated for the core specification, the three single-context extensions and the full-context specification. Pooled out-of-fold predictions were assessed with R-squared, RMSE and MAE at grid-cell level and with allocated population as the observation weight. For the core models, the range of fold-specific R-squared values described geographic variation in predictive performance.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=0.92\textwidth,height=0.43\textheight,keepaspectratio]{media/fig_3_6_1_spatial_block_validation_design.png}
+\captionof{figure}[Five-fold spatial-block validation design]{Five-fold spatial-block validation design. (A) The 6,672 grid cells were grouped into five geographically coherent blocks. (B) Each iteration fitted the model using four blocks and tested it on the remaining block. Rotating the held-out block produced one out-of-fold prediction for every grid cell.}
+\label{fig:spatial-block-validation}
+\end{minipage}
+\end{center}
+
+The pooled out-of-fold predictions from the core GLMs were also used to construct a common accessibility-deficit scale. Let \(o\) index the three outcomes, \(y_{io}\) denote the observed value and \(\widehat{y}_{io}\) its out-of-fold prediction. The unscaled deficit and its RMSE-scaled form were defined as:
+
+\[
+d_{io} =
+\begin{cases}
+\widehat{y}_{io}-y_{io}, & o\in\{\text{domain count, facility count}\},\\
+y_{io}-\widehat{y}_{io}, & o=\text{mean walking time},
+\end{cases}
+\qquad
+Z_{io} = \frac{d_{io}}{\mathrm{RMSE}_{o,\mathrm{OOF}}}.
+\]
+
+Positive values therefore indicate fewer domains, fewer facilities or longer walking times than predicted from core urban morphology. The resulting RMSE-scaled out-of-fold deficit \(Z_{io}\) is dimensionless. Its spatial distribution was mapped for each aggregate outcome, and grid-cell and allocated-population shares were calculated for positive deficits exceeding one RMSE. Global Moran\textquotesingle s I with 999 permutations was also calculated for each pooled out-of-fold deficit series.
+
+The service-domain deficit analysis used nine Gamma-log models of capped constituent-layer mean walking time, each with the four core predictors and five spatial blocks. Domain deficits were observed minus out-of-fold predicted time, divided by the pooled domain RMSE. Pairwise Spearman correlations measured their co-occurrence across grid cells. Representative points assigned cells to the 33 London boroughs; allocated-population weights produced each borough-domain mean, and the borough summary averaged the nine means equally.
+
+\subsection{Sensitivity Analysis and Specification Comparisons}\label{sensitivity-analysis-and-specification-comparisons}
+
+Four sensitivity comparisons examined how analytical choices shaped the nine-domain findings: walking-time threshold, within-domain coverage rule, population representation and model specification. Each comparison used the same 6,672 origins, pedestrian network, facility inventory and equal domain weights, changing the focal decision shown in Table 3.6.2.
+
+Appendix~\ref{appendix:sensitivity} reports the complete accessibility sensitivity tables, while Appendix~\ref{appendix:model-diagnostics} reports the model-specification comparison and diagnostic statistics.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1830}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2496}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2951}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2722}}@{}}
+\caption{Sensitivity comparisons applied to the nine-domain analysis}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Analytical decision}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Primary specification}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sensitivity comparison}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Comparison quantities}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Analytical decision}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Primary specification}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sensitivity comparison}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Comparison quantities}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Walking-time threshold & Domain count at 15 minutes & Domain counts and all-nine coverage at 10 and 20 minutes & Grid-cell and allocated-population coverage shares \\
+Within domain coverage rule & At least one constituent layer within 15 minutes & Every constituent layer within 15 minutes & Per-domain and complete nine-domain coverage \\
+Population representation & Equal weight for each 500 m grid cell & Allocated population used as observation weights & Accessibility summaries and out-of-fold R-squared, RMSE and MAE \\
+Model specification & Four urban-morphology predictors & Three single-context extensions and the full-context specification & Variance inflation factors and pooled out-of-fold metrics \\
+\end{longtable}
+
+Threshold sensitivity recomputed the number of domains reached at 10 and 20 minutes alongside the primary 15-minute measure. At threshold t, a domain was counted when the nearest accessible constituent layer had a walking time less than or equal to t; the all-nine share was the proportion of cells for which all nine domain indicators equalled one. Grid-cell and allocated-population shares at each threshold were derived from the same routed access times. The resulting cumulative comparison measured the change in complete coverage across the 10- to 20-minute range.
+
+Within-domain sensitivity applied an all-constituent rule at 15 minutes. Basic healthcare, education and learning, sports and recreation, and culture and community each contain two constituent facility layers; strict coverage required both layers to be reachable within the threshold. The five single-layer domains retained the same indicator under both rules. The comparison reported coverage for each domain and complete nine-domain coverage under both rules, using grid-cell and allocated-population shares.
+
+Descriptive accessibility statistics were calculated with equal grid-cell weights and with allocated population as the observation weight. The first set measures the distribution across analysis cells and the second measures the distribution across residents. The same pooled out-of-fold predictions were evaluated on both bases: population weights entered the R-squared, RMSE and MAE calculations, while model estimation remained at the grid-cell level.
+
+Model-specification sensitivity compared the four-variable urban-morphology core with three single-context extensions and a full-context model. The extensions added POI functional diversity, distance to the nearest GLA town centre and income deprivation separately; the full-context model included all three. Outcome family, spatial blocks and preprocessing were held constant across the five specifications, with predictor standardisation repeated within each training fold. Variance inflation factors and pooled out-of-fold R-squared, RMSE and MAE were compared across specifications. Spatial-error association estimates used the core specification, and the contextual comparisons used the three generalised linear models.
+
+These steps produce comparable grid-cell measures of service accessibility, urban morphology and held-out model predictions. Chapter 4 reports the observed patterns, estimated associations and remaining spatial deficits.
+
+\chapter{Results}\label{chapter:4}
+
+The results follow four stages: London-wide accessibility; differences among the nine service domains and nearby choice; urban-morphology associations and spatial predictive performance; and the geography of accessibility deficits.
+
+\section{London-wide accessibility across service domains}\label{london-wide-multidomain-accessibility}
+
+The nine-domain framework is organised around three complementary outcomes. The primary measure is the number of service domains reachable within 15 minutes; equal-domain mean walking time provides a continuous measure of average walking burden across the nine domains; and Section 4.2 introduces the number of distinct facilities reachable within 15 minutes as the measure of nearby choice. The London-wide results first reveal a marked population--grid-cell contrast. Grid cells reached 7.23 domains on average, compared with a population-weighted mean of 8.59, while complete nine-domain coverage included 54.8\% of cells but 80.3\% of the allocated population. Complete nine-domain coverage was therefore much more common among residents than across the analysis cells.
+
+The domain-count map shows a broad area of complete or near-complete coverage across central and much of continuously urbanised London (Figure 4.1.1A), while the equal-domain mean walking-time map shows the average time required to reach services across the nine domains (Figure 4.1.1B). Constituent times were first averaged within each domain after capping values at the 60-minute routing limit, and the nine domain means were then weighted equally. This gives every service domain the same contribution to the London-wide mean. Mean time was 11.3 minutes across grid cells and 7.2 minutes when weighted by allocated population. Lower domain counts and longer mean times were concentrated around the metropolitan fringe and in smaller discontinuous pockets within the outer urban area. The same spatial structure in both outcomes shows that peripheral gaps combine missing services with longer journeys to those that are present.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{media/image31.png}
+\caption[Spatial patterns of London-wide service-domain accessibility]{Spatial patterns of London-wide service-domain accessibility at the 500 m grid-cell scale. (A) Number of the nine service domains reachable within 15 minutes. (B) Equal-domain mean walking time, calculated by averaging constituent facility-layer times within each domain and then weighting the nine domains equally; the colour scale resolves 0--15 minutes and values above 15 minutes use the upper colour.}
+\end{figure}
+
+The domain-count distribution shows the population--grid-cell contrast across the full range from zero to nine accessible domains (Figure 4.1.2A). The cumulative curves show how the all-nine result changes with the walking-time threshold (Figure 4.1.2B). At 10 minutes, all nine domains were reachable from 26.0\% of grid cells and by 48.3\% of the allocated population. These shares increased to 54.8\% and 80.3\% at 15 minutes, and to 73.7\% and 94.0\% at 20 minutes. Population-weighted coverage rose more rapidly than grid-cell coverage throughout this range. The 15-minute domain count reports the selected study threshold, and equal-domain mean time records average walking-time burden across locations.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{media/image42.png}
+\caption[London-wide domain-count distribution and threshold sensitivity]{London-wide domain-count distribution and threshold sensitivity. (A) Shares of grid cells and allocated population by exact 15-minute domain count. (B) Cumulative shares of grid cells and allocated population able to reach all nine domains as the walking-time threshold increases; markers identify the 10-, 15- and 20-minute thresholds.}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.70\textwidth,height=0.36\textheight,keepaspectratio]{media/image43.png}
+\caption[Equal-domain distance-decay accessibility]{Equal-domain distance-decay accessibility at the 500 m grid-cell scale. Under the 60-minute cap, each facility-layer score ranges from 1.56 to 100 and halves for every additional 10 minutes of walking time; layer scores are averaged within domains before the nine domains are weighted equally.}
+\end{figure}
+
+The equal-domain distance-decay score averaged 53.2 across grid cells and 64.4 after population weighting (Figure 4.1.3). Among cells reaching all nine domains, the median was 64.5 with an interquartile range of 58.1--72.0. These values use the study\textquotesingle s 10-minute half-life.
+
+\clearpage
+\section{Accessibility by service domain and nearby facility choice}\label{domain-specific-accessibility-and-facility-choice-depth}
+
+The London-wide averages conceal a distinctly uneven contribution from the nine domains (Figure 4.2.1C). Culture and community facilities formed the widest 15-minute gap, affecting 32.9\% of cells but 12.2\% of the allocated population, whereas public transport produced the narrowest gap, at 8.0\% and 0.7\% respectively. Population coverage exceeded grid-cell coverage in every domain. The cumulative curves preserve the same ordering across the surrounding range of walking times, with culture and community least accessible and public transport most accessible.
+
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.80\textheight,keepaspectratio]{media/image44.png}
+\caption[Domain-specific cumulative access-time profiles and accessibility gaps]{Domain-specific cumulative access-time profiles and 15-minute accessibility gaps. (A) Grid-cell cumulative distributions of nearest domain access time; coloured points mark each domain\textquotesingle s grid-cell coverage at 15 minutes. (B) Population-weighted cumulative distributions of nearest domain access time; coloured points mark population coverage at 15 minutes. (C) The 15-minute accessibility gap, calculated as 100 minus the share of grid cells or allocated population reaching at least one constituent facility in each domain.}
+\end{figure}
+\clearpage
+
+The within-domain sensitivity test required both constituent facility layers to be reachable within 15 minutes in basic healthcare, education and learning, sports and recreation, and culture and community. Under this rule, complete nine-domain coverage fell to 26.6\% of grid cells and 48.3\% of the allocated population, compared with 54.8\% and 80.3\% under the primary at-least-one-layer rule (Appendix~\ref{appendix:sensitivity}).
+
+The three common-scale map figures reveal the spatial structure behind these differences (Figures 4.2.2--4.2.4). Short access times dominate central and continuously urbanised London, whereas longer times form larger and more fragmented patches towards the metropolitan fringe. This contrast is most extensive for culture and community, basic healthcare and daily public services. Public transport and sports and recreation retain broader areas of short access time, although isolated peripheral deficits remain visible. All nine maps use the same continuous 0--15-minute scale, with longer times assigned to the upper colour.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.82\textheight,keepaspectratio]{media/image45.png}
+\caption[Nearest walking times for shopping, food and healthcare]{Nearest service-domain walking times at the 500 m grid-cell scale. (A) Shopping and supply. (B) Food and dining. (C) Basic healthcare. The continuous colour scale covers 0--15 minutes; longer times share the upper colour.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.82\textheight,keepaspectratio]{media/image46.png}
+\caption[Nearest walking times for education, green space and recreation]{Nearest service-domain walking times at the 500 m grid-cell scale. (A) Education and learning. (B) Green public space. (C) Sports and recreation. The continuous colour scale covers 0--15 minutes; longer times share the upper colour.}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.82\textheight,keepaspectratio]{media/image47.png}
+\caption[Nearest walking times for culture, public services and transport]{Nearest service-domain walking times at the 500 m grid-cell scale. (A) Culture and community. (B) Daily public services. (C) Public transport. The continuous colour scale covers 0--15 minutes; longer times share the upper colour.}
+\end{figure}
+\clearpage
+
+Reaching one facility establishes minimum domain coverage, while a second facility adds information about nearby choice. Table 4.2.1 reports both the at-least-one and at-least-two thresholds for each domain. Two-facility population coverage was close to universal for public transport (99.0\%) and sports and recreation (97.7\%), but fell to 74.5\% for culture and community and 83.9\% for green public space. The larger grid-cell gaps show that equivalent minimum domain coverage can conceal very different levels of nearby choice.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3205}}
+  >{\columncolor{tablecolumn}\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1410}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1827}}
+  >{\columncolor{tablecolumn}\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1410}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1827}}@{}}
+\caption{Domain-level coverage by minimum number of distinct facilities reachable within 15 minutes}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Service domain}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{At least 1\\
+Cells (\%)}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{At least 1\\
+Population (\%)}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{At least 2\\
+Cells (\%)}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{At least 2\\
+Population (\%)}\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Service domain}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{At least 1\\
+Cells (\%)}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{At least 1\\
+Population (\%)}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{At least 2\\
+Cells (\%)}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{At least 2\\
+Population (\%)}\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Culture and community & 67.1 & 87.8 & 50.0 & 74.5 \\
+Basic healthcare & 72.3 & 94.1 & 62.6 & 88.3 \\
+Daily public services & 77.1 & 94.6 & 66.2 & 88.2 \\
+Shopping and supply & 78.7 & 96.3 & 70.4 & 92.8 \\
+Food and dining & 79.9 & 95.1 & 70.1 & 90.3 \\
+Green public space & 81.7 & 94.9 & 63.9 & 83.9 \\
+Education and learning & 82.8 & 97.8 & 75.0 & 95.3 \\
+Sports and recreation & 91.1 & 98.8 & 86.4 & 97.7 \\
+Public transport & 92.0 & 99.3 & 89.3 & 99.0 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{media/image36.png}
+\caption[Nearby facilities reachable within a 15-minute walk]{Nearby facilities reachable within a 15-minute walk. (A) Total number of distinct domain-classified facilities reachable from each grid cell; the colour scale is logarithmic and values above the 99th percentile use the upper colour. (B) Number of the nine service domains containing at least two distinct facilities reachable within 15 minutes, representing how broadly alternatives are distributed across domains. Park entrances are consolidated to park sites and public-transport access nodes to distinct stop or station sites before counting.}
+\end{figure}
+
+Figure 4.2.5 distinguishes the total number of nearby facilities from the distribution of alternatives across the nine domains. Reachable facility count forms a strong central and inner-urban concentration (Figure 4.2.5A): grid cells reached 99.0 distinct facilities on average, compared with a population-weighted mean of 167.5. The second map shows how many domains contain at least two facilities (Figure 4.2.5B). Grid cells met this condition in 6.34 domains on average, rising to 8.10 after population weighting; all nine domains contained at least two facilities in 36.9\% of cells and for 62.2\% of the allocated population. Section 4.3 models the total distinct-facility count, while Panel B describes how broadly alternatives are distributed among service domains.
+
+\section{Morphology associations and prediction}\label{urban-morphology-associations-and-predictive-performance}
+
+The three accessibility outcomes established in Sections 4.1 and 4.2 were modelled separately across the 6,672 grid cells. Here, the core specification is the common four-predictor urban-morphology baseline fitted to each outcome: log population density, building coverage ratio, log mean topological street-segment length and log 800 m local walking-network reach. Variance inflation factors ranged from 1.16 to 2.36 in the core specification and remained below 3.0 after adding POI functional diversity, distance to the nearest GLA town centre and income deprivation. Figure 4.3.1A reports estimates from spatial-error models after each predictor and modelled outcome was converted to a z-score with a mean of zero and a standard deviation of one. Each coefficient therefore represents the standard-deviation change in the outcome associated with a one-standard-deviation increase in the predictor, holding the other variables constant. Panel A reports spatial-error association estimates; Panels B--D, Table 4.3.1, Figure 4.3.2 and the deficit analysis use held-out predictions from the core GLMs.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{media/image38.png}
+\caption[Urban-morphology associations and spatial-block predictive performance for nine-domain accessibility]{Urban-morphology associations and spatial-block predictive performance for nine-domain accessibility. (A) Standardised coefficients and 95\% confidence intervals from separate spatial-error models of the number of domains reached, equal-domain mean walking time and reachable facility count; labels report the coefficient estimates. Negative coefficients for mean walking time indicate shorter access times. (B--D) Observed values against pooled out-of-fold predictions from five spatial blocks. Point colour intensity represents local observation density, orange lines show locally weighted smoothing (LOWESS) fits and dashed lines indicate perfect one-to-one agreement.}
+\end{figure}
+\clearpage
+
+Local walking-network reach was the largest and most consistent correlate. A one-standard-deviation increase was associated with 0.457 standard deviations more domains reached, 0.516 standard deviations lower log mean walking time, and 0.473 standard deviations more log-transformed reachable facilities. Population density was the second strongest correlate, with corresponding coefficients of 0.290, -0.259 and 0.233. Building coverage was associated with shorter mean times and more reachable facilities but had an approximately zero association with the number of domains reached. Topological segment length had small coefficients for all three outcomes. The results therefore distinguish the broader extent of the local walking network from street-segment length alone.
+
+In five-fold spatial-block validation, each spatial block was excluded from model fitting in turn and used for testing. Across these held-out grid cells, the morphology variables reproduced much of the accessibility pattern (Figure 4.3.1B-D; Table 4.3.1). Pooled out-of-fold R-squared was 0.785 for domains reached, with an RMSE of 1.25 domains, and 0.803 for equal-domain mean walking time, with an RMSE of 3.29 minutes. Reachable facility count was more dispersed but remained strongly predictable (R-squared = 0.738; RMSE = 66.06 facilities). Population-weighted out-of-fold performance was highest for mean walking time (R-squared = 0.765), followed by facility count (0.707) and domain count (0.623).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1990}}
+  >{\columncolor{tablecolumn}\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1604}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1957}}
+  >{\columncolor{tablecolumn}\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0930}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0930}}
+  >{\columncolor{tablecolumn}\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2374}}@{}}
+\caption{Spatial-block out-of-fold predictive performance}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Outcome}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Model}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Pooled OOF R-squared\\
+(fold range)}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{RMSE}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{MAE}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Population-weighted\\
+OOF R-squared}\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Outcome}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Model}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Pooled OOF R-squared\\
+(fold range)}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{RMSE}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{MAE}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Population-weighted\\
+OOF R-squared}\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Domains (count) & Binomial; logit & \begin{minipage}[t]{\linewidth}\centering
+0.785\\
+(0.674--0.826)\strut
+\end{minipage} & 1.25 & 0.81 & 0.623 \\
+Mean time (min) & Gamma; log & \begin{minipage}[t]{\linewidth}\centering
+0.803\\
+(0.740--0.894)\strut
+\end{minipage} & 3.29 & 2.04 & 0.765 \\
+Facilities (count) & Negative binomial; log & \begin{minipage}[t]{\linewidth}\centering
+0.738\\
+(0.515--0.791)\strut
+\end{minipage} & 66.06 & 34.32 & 0.707 \\
+\end{longtable}
+
+\emph{Note. Statistics are calculated from pooled out-of-fold predictions across five spatial blocks. The first R-squared value is pooled across all held-out cells; parentheses report the minimum and maximum among the five spatial folds. RMSE and MAE use the units shown in the outcome column.}
+
+Predictive performance remained high for domain coverage and mean walking time across the five held-out areas, although the results varied among folds (Table 4.3.1). Fold-specific R-squared ranged from 0.674 to 0.826 for domains reached and from 0.740 to 0.894 for mean walking time. Facility count varied more strongly, with fold-specific R-squared ranging from 0.515 to 0.791 despite a pooled value of 0.738. The morphology variables therefore reproduced the broad accessibility structure throughout London, while predictions of the number of nearby facilities depended more strongly on which geography was held out.
+
+The contextual variables produced modest changes in pooled cell-level performance. Compared with core-model R-squared values of 0.785, 0.803 and 0.738, the full-context models reached 0.796 for domains, 0.831 for mean walking time and 0.755 for facility count. Appendix~\ref{appendix:model-diagnostics} reports the complete specification comparison.
+
+The calibration plots show close agreement through the ranges containing most observations, while the LOWESS curves depart from the one-to-one line towards the extremes. The horizontal bands in the domain-count panel arise because the observed outcome is an integer from zero to nine. At high predicted values, the mean-time LOWESS curve falls below perfect agreement, while facility counts retain wide dispersion across their order-of-magnitude range. The models capture the dominant London-wide structure, with greater calibration error at the extremes.
+
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{media/image37.png}
+\caption[Spatial out-of-fold predictions from the core urban-morphology models]{Spatial out-of-fold predictions from the core urban-morphology models. (A) Predicted number of service domains reachable within 15 minutes. (B) Predicted equal-domain mean walking time; values above 40 minutes use the upper colour. (C) Predicted number of distinct facilities reachable within 15 minutes, shown on a logarithmic scale. Each grid cell is mapped using the prediction generated while its spatial block was held out from model estimation.}
+\end{figure}
+\clearpage
+
+The out-of-fold prediction surfaces show that the morphology models reproduced a coherent London-wide geography across the held-out spatial blocks (Figure 4.3.2). High predicted domain coverage and shorter predicted mean times extend across most of the continuously urbanised area, with lower coverage and longer journeys towards the metropolitan fringe. Predicted facility counts form a sharper central and inner-urban concentration, consistent with their greater variation among folds. These surfaces capture the broad spatial structure with less local variation than the observed accessibility maps. Section 4.4 examines the remaining local out-of-fold deficits.
+
+\section{Spatial accessibility deficits across service domains}\label{spatial-accessibility-deficits-and-cross-domain-configurations}
+
+The spatial-block predictions provide a common baseline for identifying places whose accessibility was better or worse than expected from the four core urban-morphology variables. To make the three aggregate outcomes comparable, each out-of-fold deficit was divided by its outcome-specific pooled RMSE. Positive values consistently indicate fewer domains, longer mean walking time or fewer facilities than predicted. These RMSE-scaled deficits describe departures from the morphology-model baseline; Sections 4.1 and 4.2 provide the corresponding observed accessibility levels.
+
+The resulting geographies differed across the three accessibility dimensions (Figure 4.4.1A--C). Domain-count and mean-time deficits were widespread across cells but less concentrated among residents: a positive deficit greater than one out-of-fold RMSE occurred in 12.38\% of grid cells but 4.78\% of the allocated population for domains reached, and in 8.24\% of cells but 2.68\% of population for mean walking time (Figure 4.4.1D). Reachable-facility-count deficits were more geographically concentrated, occurring in 7.40\% of cells, yet they covered 16.18\% of the population. Incomplete domain coverage and longer-than-predicted travel times therefore affected a wider share of cells, whereas a lack of nearby alternatives was concentrated in more populous locations.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{media/image39.png}
+\caption[RMSE-scaled out-of-fold accessibility deficits after accounting for core urban morphology]{RMSE-scaled out-of-fold accessibility deficits after accounting for core urban morphology. (A) Deficit in the number of domains reached within 15 minutes; (B) deficit in equal-domain mean walking time; (C) deficit in the number of distinct facilities reachable within 15 minutes. Each deficit is expressed in its outcome-specific pooled out-of-fold RMSE units. Warm colours indicate worse and cool colours better accessibility than predicted. (D) Grid-cell and allocated-population shares with a positive deficit greater than one RMSE.}
+\end{figure}
+
+Separate models were fitted for each of the nine service domains using the same four core morphology predictors. The outcome in each model was that domain\textquotesingle s capped mean constituent-layer walking time. The models tested whether aggregate deficits were shared across several services or concentrated in particular domains. Out-of-fold R-squared ranged from 0.452 for sports and recreation to 0.766 for basic healthcare. Appendix~\ref{appendix:domain-performance} reports the full predictive metrics for all nine models. Pairwise Spearman correlations between the nine RMSE-scaled deficit series were all positive, although their strength varied substantially (Figure 4.4.2A). The strongest co-deficits linked food and dining with daily public services (\(\rho=0.568\)), shopping and supply with food and dining (\(\rho=0.480\)), and shopping and supply with daily public services (\(\rho=0.473\)). Green-public-space deficits were comparatively independent, including correlations of 0.028 with public transport and 0.049 with basic healthcare.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{media/image22.png}
+\caption[Relationships among RMSE-scaled out-of-fold walking-time deficits]{Relationships among RMSE-scaled out-of-fold walking-time deficits. (A) Pairwise Spearman correlations, shown as coefficients above the diagonal and proportional circles below it. (B) Population-weighted mean deficits by borough and service domain, with boroughs ordered from higher to lower mean deficit across the nine domains. Positive values indicate longer walking times than predicted.}
+\end{figure}
+
+The borough profiles show different combinations of service deficits rather than a single centre--periphery pattern (Figure 4.4.2B; Table 4.4.1). Averaged equally across domains, the largest population-weighted deficits occurred in Havering, Bexley, Hillingdon, the City of London and Greenwich, while the lowest means occurred in Richmond upon Thames, Bromley, Kensington and Chelsea, Camden and Islington. Havering\textquotesingle s profile was driven particularly by daily public services, sports and recreation, and food and dining, whereas the City of London\textquotesingle s positive mean mainly reflected education and learning and basic healthcare. The exact averages in Table 4.4.1 summarise the distinct domain combinations underpinning each borough profile.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2801}}
+  >{\columncolor{tablecolumn}\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1361}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4242}}
+  >{\columncolor{tablecolumn}\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1361}}@{}}
+\caption{Boroughs with the highest and lowest population-weighted mean RMSE-scaled deficit}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Higher deficit}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Mean\\
+deficit}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Lower deficit}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Mean\\
+deficit}\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Higher deficit}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Mean\\
+deficit}\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Lower deficit}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Mean\\
+deficit}\strut
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Havering & 0.165 & Richmond upon Thames & -0.227 \\
+Bexley & 0.112 & Bromley & -0.128 \\
+Hillingdon & 0.108 & Kensington and Chelsea & -0.118 \\
+City of London & 0.107 & Camden & -0.112 \\
+Greenwich & 0.092 & Islington & -0.104 \\
+\end{longtable}
+
+\emph{Note. Values are equal-weight means across the nine service-domain, population-weighted borough deficits and are expressed in domain-specific RMSE units. Positive values indicate longer walking times than predicted; negative values indicate shorter times.}
+
+\chapter{Discussion}\label{chapter:5}
+
+\section{Proximity as an urban capacity: morphology and service provision}\label{proximity-as-an-urban-capacity-structure-provision-and-differentiated-accessibility}
+
+The findings frame the 15-minute city as an urban capacity to provide a complete, nearby and varied set of everyday services. A time threshold makes a sufficient level of access visible and open to policy evaluation (Ryan and Martens, 2023). The spatial relationship among residents, destinations, pedestrian networks and service provision shapes how that capacity is assembled and where it remains incomplete (Handy and Niemeier, 1997; Geurs and van Wee, 2004).
+
+The three outcomes describe distinct parts of this capacity. Domain count records service completeness, equal-domain mean walking time records the burden of reaching the service basket, and reachable facility count records the number of nearby alternatives. In London, 80.3\% of the allocated population could reach at least one facility in every domain within 15 minutes, and 62.2\% had at least two facilities in every domain. Together, the measures extend the distinction between service variety and facility quantity in comparative 15-minute-city research (Vale and Lopes, 2023; Ren et al., 2026; Wang, Tsoi and Loo, 2025).
+
+The population--grid-cell contrast reveals a second tension. Complete nine-domain coverage included 80.3\% of allocated population and 54.8\% of grid cells. Population weighting reports access where residents are concentrated, whereas cell coverage reports how widely the same condition occurs across the analysis grid. Dense, connected development can support high population coverage alongside substantial low-density grid-cell gaps, and extending coverage across those areas may require a different provision strategy. Equity assessment therefore combines residents served, spatial shortfalls and the sufficient level against which both are judged (Pereira, Schwanen and Banister, 2017; Ryan and Martens, 2023).
+
+Urban morphology provides a strong structural basis for this capacity. Local walking-network reach was the largest and most consistent correlate across the three outcomes, followed by population density, indicating the joint importance of a concentrated population base and a connected pedestrian catchment. The weak role of mean topological segment length shows that local network reach captures more than short blocks or fine street grain. Building coverage varied across the outcomes, so physical intensity related differently to minimum coverage, travel burden and facility accumulation. Density, functional mix and access networks interact as distinct dimensions of urban form (Dovey and Pafka, 2020), while the location of services shapes the pattern observed in each domain.
+
+Spatial-block validation shows how well these relationships transferred across London. The core GLMs predicted the three outcomes in held-out areas with pooled out-of-fold R-squared values of 0.738--0.803. Reachable facility count varied most across folds, so its predictive accuracy was more sensitive to the area held out. The four morphology variables accounted for a large share of London-wide variation, while leaving more geographically uneven prediction error for facility quantity than for service completeness or walking burden.
+
+The out-of-fold deficits show where observed accessibility departs from the broad modelled pattern. Domain-count and mean-time deficits were more widespread across grid cells, whereas reachable-facility deficits were more concentrated among residents. The strongest correlations linked shopping and supply, food and dining, and daily public services, showing that their deficits often occurred in the same grid cells. Green-public-space deficits were comparatively independent, suggesting a distinct provision geography. Similar aggregate accessibility can arise from different domain combinations, and similar morphology can produce different outcomes where provision systems diverge.
+
+This intra-urban perspective extends the differentiated approach of Ren et al. (2026), who separate overall performance from relative facility-provision profiles. The London analysis combines three analytical layers: observed outcomes identify deficits in completeness, burden or nearby choice; morphology models identify the recurring structural component; and RMSE-scaled deficits reveal local departures from that expectation. Planning can follow the same sequence. Low observed and modelled accessibility indicates a structural constraint that may require coordinated network, development and local-centre change. Where modelled accessibility is stronger than observed accessibility, the shortfall marks locations for investigation of service provision and local connections. Complete domains with few nearby alternatives shift attention towards choice and resilience, while an isolated service-domain deficit calls for sector-specific intervention.
+
+London therefore demonstrates a layered urban capacity encompassing service completeness, walking burden and nearby choice. The 15-minute standard identifies whether every service domain is represented, while walking time and reachable facility count show the burden and range of nearby alternatives. Urban form creates the spatial conditions for access, while service provision shapes how fully those conditions translate into everyday opportunities. The contribution lies in explaining why completeness, travel burden and choice can diverge, and how their observed and modelled geographies indicate different limits to everyday proximity.
+
+\section{Limitations: from spatial opportunity to lived accessibility}\label{limitations-from-spatial-opportunity-to-lived-accessibility}
+
+This study estimates potential spatial opportunity: the destinations reachable from residential locations under common pedestrian-network assumptions. Lived accessibility and urban welfare also depend on service characteristics, mobility conditions and individual circumstances. The main limitations concern the construction of the accessibility concept, the representation of places and travellers, the explanatory scope of a cross-sectional model and the transfer of London-specific relationships.
+
+First, the nine domains and the 15-minute threshold are normative analytical choices. Facility baskets vary across 15-minute-city studies because everyday needs, planning responsibilities and available data differ between settings (Papadopoulos, Sdoukopoulos and Politis, 2023; Carvalho et al., 2025). Equal domain weighting assigns the same importance to service domains represented by different numbers of facility layers and used at different frequencies. The total facility count measures recorded nearby provision, giving greater influence to domains with abundant facilities. Facility presence captures spatial availability; capacity, quality, affordability, eligibility, opening hours, congestion and perceived safety require additional service data. The public-transport domain measures walking access to stops and stations, while subsequent destinations belong to a complete multimodal analysis.
+
+Second, the spatial representation uses one network origin per 500 m cell and allocates LSOA population by area overlap. These choices smooth variation between individual addresses and residents within each cell. Grid resolution, boundary clipping and the 60-minute cap can also alter local values, particularly near the metropolitan edge or at the most inaccessible locations. The 3 km buffer, network connectors and consolidation of park entrances and public-transport access nodes address edge effects and double-counting, while remaining accuracy depends on the completeness, classification and geometry of the facility and OpenStreetMap network data. Sources from different reference years form a harmonised analytical cross-section.
+
+Third, the assumed speed of 80 m per minute and the walking network create a standard travel condition across London. Actual mobility varies with age, disability, health, gradients, crossings, severance, weather, time of day, personal schedules, care responsibilities and perceptions (Kwan, 1998; Negm and El-Geneidy, 2025). Population weighting locates results where residents are concentrated; subgroup-specific origins, needs and mobility conditions are required to assess social equity directly. The public-transport domain ends at network entry points, and a multimodal extension would trace the destinations reached through those services. Ren et al. (2026) identify comparable sources of variation in uniform-speed and single-mode measures.
+
+Fourth, the morphology models estimate conditional associations and geographic prediction. Density, network structure and service location have co-evolved, and unobserved land values, planning histories, demand and institutional decisions may influence both morphology and accessibility. Causal identification requires longitudinal change, interventions or natural experiments. Spatial-error estimation represents residual dependence, and held-out spatial blocks assess prediction elsewhere in London. The out-of-fold deficits combine potential provision mismatch with omitted variables, measurement error and functional-form limitations, while borough means aggregate substantial within-borough variation. They provide screening evidence for closer investigation alongside local demand, capacity and qualitative evidence.
+
+Finally, the empirical relationships reflect London\textquotesingle s dense, polycentric and institutionally distinctive urban system. Application to cities with different development patterns or service-governance regimes requires local recalibration of coefficients, predictions and deficit patterns. The cross-sectional snapshot captures one period in an evolving organisation of daily life; longitudinal analysis can trace facility openings and closures, network change and interactions between physical and digital access.
+
+Future research can link facility records to capacity, quality, affordability and temporal availability; apply subgroup-specific origins, walking speeds and destination needs; and extend walking access to transport into complete multimodal journeys. Longitudinal data, natural experiments and intervention scenarios can distinguish co-location from causal change.
+
+\chapter{Conclusion}\label{chapter:6}
+
+This study examined how urban intensity and walking-network structure are associated with three dimensions of everyday-service accessibility across London: 15-minute service completeness, equal-domain walking time and nearby facility choice. Thirteen facility layers were organised into nine equally weighted domains and assessed from 6,672 grid cells representing 9.09 million residents. Accessibility varied with the spatial organisation of population, pedestrian networks and service provision. Urban morphology was associated with a strong London-wide accessibility structure, while the composition and location of individual services shaped how completely that structure supported everyday life.
+
+London achieved broad population coverage alongside a less complete grid-cell pattern. All nine domains were reachable within 15 minutes by 80.3\% of residents and from 54.8\% of grid cells. The difference shows that high accessibility is concentrated where residents are concentrated, while many analysis cells fall below the same standard. Nearby choice reveals a further distinction: 62.2\% of residents could reach at least two facilities in every domain. Many residents therefore meet complete nine-domain coverage with limited alternatives in one or more domains. Service completeness, walking burden and nearby choice describe separate planning conditions and together provide a fuller account of proximity.
+
+Local walking-network reach was the strongest and most consistent morphological correlate across the three outcomes, followed by population density. Mean topological street-segment length contributed little once the wider network catchment was considered, and the role of building coverage varied by outcome. The core GLMs predicted held-out parts of London with pooled out-of-fold R-squared values from 0.738 to 0.803. RMSE-scaled deficits added a second layer of explanation. Coverage and walking-time deficits extended across more grid cells, while deficits in nearby facility choice were more concentrated among residents. Shopping and supply, food and dining, and daily public services shared related deficit geographies, whereas green public space followed a more distinct spatial pattern.
+
+The study contributes an integrated approach for measuring and explaining neighbourhood proximity. Equal weighting at the domain level prevents service domains represented by several facility layers from dominating completeness and mean walking time. Combining threshold coverage with continuous walking time and reachable facility counts identifies whether an area lacks a service domain, faces a high travel burden or offers limited choice. Population- and grid-cell-based summaries show how accessibility differs between resident-weighted and unweighted spatial patterns. Spatial-block validation tests predictive performance in held-out parts of London, and deficit analysis locates areas where observed provision departs from the recurring modelled pattern.
+
+These findings support a targeted approach to proximity planning. Areas with weak predicted and observed accessibility are candidates for coordinated attention to pedestrian connectivity, development intensity, local centres and service location. Areas with favourable morphological conditions and weak observed outcomes indicate opportunities for focused service provision or improved local connections. Complete domains with few nearby alternatives call for additional local options, while deficits in individual service domains call for interventions that reflect the geography and delivery system of each service. Future work can extend this framework with service capacity, opening hours, affordability, population-specific mobility conditions and longitudinal change. For London, complete everyday accessibility depends on connected walking networks, a concentrated population base and service provision aligned with local needs.
+
+\chapter*{References}\label{references}
+\addcontentsline{toc}{chapter}{References}
+\markboth{References}{}
+
+Anselin, L. (1988) Spatial Econometrics: Methods and Models. Dordrecht: Kluwer Academic Publishers.
+
+Arraiz, I., Drukker, D.M., Kelejian, H.H. and Prucha, I.R. (2010) \textquotesingle A spatial Cliff--Ord-type model with heteroskedastic innovations: Small and large sample results\textquotesingle, Journal of Regional Science, 50(2), pp. 592--614. doi: \url{https://doi.org/10.1111/j.1467-9787.2009.00618.x}.
+
+Berghauser Pont, M.Y. and Haupt, P.A. (2007) \textquotesingle The relation between urban form and density\textquotesingle, Urban Morphology, 11(1), pp. 62-65.
+
+Boeing, G. (2018) \textquotesingle Measuring the complexity of urban form and design\textquotesingle, Urban Design International, 23(4), pp. 281-292.
+
+Brook, O. (2016) \textquotesingle Spatial equity and cultural participation: how access influences attendance at museums and galleries in London\textquotesingle, Cultural Trends, 25(1), pp. 21-34.
+
+Bruno, M., Monteiro Melo, H.P., Campanelli, B. et al. (2024) \textquotesingle A universal framework for inclusive 15-minute cities\textquotesingle, Nature Cities, 1, pp. 633-641.
+
+Carvalho, T., Farber, S., Manaugh, K. and El-Geneidy, A. (2025) \textquotesingle Assessing the readiness for 15-minute cities: A literature review on performance metrics and implementation challenges worldwide\textquotesingle, Transport Reviews, 45(5), pp. 801-827.
+
+Crosby, H., Damoulas, T. and Jarvis, S.A. (2019) \textquotesingle Embedding road networks and travel time into distance metrics for urban modelling\textquotesingle, International Journal of Geographical Information Science, 33(3), pp. 512-536.
+
+Dempsey, N., Brown, C. and Bramley, G. (2012) \textquotesingle The key to sustainable urban development in UK cities? The influence of density on social sustainability\textquotesingle, Progress in Planning, 77(3), pp. 89-141.
+
+Department for Education (2026) \textquotesingle Get Information about Schools: downloads\textquotesingle. Available at: \url{https://get-information-schools.service.gov.uk/Downloads} (Accessed: 15 August 2026).
+
+Department for Transport (2026) \textquotesingle Download National Public Transport Access Nodes (NaPTAN) data\textquotesingle. Available at: \url{https://beta-naptan.dft.gov.uk/download} (Accessed: 15 August 2026).
+
+Dijkstra, E.W. (1959) \textquotesingle A note on two problems in connexion with graphs\textquotesingle, Numerische Mathematik, 1, pp. 269--271.
+
+Dovey, K. and Pafka, E. (2014) \textquotesingle The urban density assemblage: Modelling multiple measures\textquotesingle, Urban Design International, 19(1), pp. 66-76.
+
+Dovey, K. and Pafka, E. (2017) \textquotesingle What is functional mix? An assemblage approach\textquotesingle, Planning Theory \& Practice, 18(2), pp. 249-267.
+
+Dovey, K. and Pafka, E. (2020) \textquotesingle What is walkability? The urban DMA\textquotesingle, Urban Studies, 57(1), pp. 93-108.
+
+Ermagun, A., Janatabadi, F. and Witlox, F. (2025) \textquotesingle Beyond the 15-minute city dichotomy: Time-denominated access to essential services in Chicago\textquotesingle, Transportation Research Part A: Policy and Practice, 195, 104428.
+
+Ewing, R. and Cervero, R. (2010) \textquotesingle Travel and the built environment: A meta-analysis\textquotesingle, Journal of the American Planning Association, 76(3), pp. 265-294.
+
+Fleischmann, M., Romice, O. and Porta, S. (2021) \textquotesingle Measuring urban form: Overcoming terminological inconsistencies for a quantitative and comprehensive morphologic analysis of cities\textquotesingle, Environment and Planning B: Urban Analytics and City Science, 48(8), pp. 2133-2150.
+
+Gao, F., Languille, C., Karzazi, K., Guhl, M., Boukebous, B. and Deguen, S. (2021) \textquotesingle Efficiency of fine scale and spatial regression in modelling associations between healthcare service spatial accessibility and their utilization\textquotesingle, International Journal of Health Geographics, 20, 22.
+
+Geurs, K.T. and van Wee, B. (2004) \textquotesingle Accessibility evaluation of land-use and transport strategies: Review and research directions\textquotesingle, Journal of Transport Geography, 12(2), pp. 127-140.
+
+Greater London Authority (2021) \textquotesingle The London Plan 2021: Annex 1 Town Centre Network\textquotesingle. Available at: \url{https://www.london.gov.uk/programmes-strategies/planning/london-plan/the-london-plan-2021-online/annex-1-town-centre-network} (Accessed: 6 August 2026).
+
+Greater London Authority (2026a) \textquotesingle London Boroughs\textquotesingle, London Datastore. Available at: \url{https://data.london.gov.uk/dataset/london-boroughs-e55pw} (Accessed: 15 August 2026).
+
+Greater London Authority (2026b) \textquotesingle Town Centre Boundaries\textquotesingle, London Datastore. Available at: \url{https://data.london.gov.uk/dataset/town-centre-boundaries-e55z7} (Accessed: 15 August 2026).
+
+Handy, S.L. and Niemeier, D.A. (1997) \textquotesingle Measuring accessibility: An exploration of issues and alternatives\textquotesingle, Environment and Planning A, 29(7), pp. 1175-1194.
+
+Hansen, W.G. (1959) \textquotesingle How accessibility shapes land use\textquotesingle, Journal of the American Institute of Planners, 25(2), pp. 73-76.
+
+Kwan, M.P. (1998) \textquotesingle Space-time and integral measures of individual accessibility: A comparative analysis using a point-based framework\textquotesingle, Geographical Analysis, 30(3), pp. 191-216.
+
+Ministry of Housing, Communities and Local Government (2025) \textquotesingle English indices of deprivation 2025\textquotesingle. Available at: \url{https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025} (Accessed: 15 August 2026).
+
+Moreno, C., Allam, Z., Chabaud, D., Gall, C. and Pratlong, F. (2021) \textquotesingle Introducing the 15-Minute City: Sustainability, resilience and place identity in future post-pandemic cities\textquotesingle, Smart Cities, 4(1), pp. 93-111.
+
+Moudon, A.V. (1997) \textquotesingle Urban morphology as an emerging interdisciplinary field\textquotesingle, Urban Morphology, 1(1), pp. 3-10.
+
+Negm, H. and El-Geneidy, A. (2025) \textquotesingle Subjectivity matters: Investigating the relationship between perceived accessibility and travel behaviour\textquotesingle, Transportation Research Part A: Policy and Practice, 193, 104399.
+
+NHS England (2026) \textquotesingle Organisation Data Service: CSV downloads\textquotesingle. Available at: \url{https://digital.nhs.uk/services/organisation-data-service/data-search-and-export/csv-downloads} (Accessed: 15 August 2026).
+
+Office for National Statistics (2021) \textquotesingle Lower Layer Super Output Areas (December 2021) Boundaries EW BGC v5\textquotesingle, Open Geography Portal. Available at: \url{https://geoportal.statistics.gov.uk/datasets/ons::lower-layer-super-output-areas-december-2021-boundaries-ew-bgc-v5/about} (Accessed: 15 August 2026).
+
+Office for National Statistics (2025) \textquotesingle Lower layer Super Output Area population estimates: mid-2022 revised to mid-2024\textquotesingle. Available at: \url{https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates} (Accessed: 15 August 2026).
+
+Ofsted (2026) \textquotesingle Childcare providers and inspections: management information\textquotesingle. Available at: \url{https://www.gov.uk/government/statistical-data-sets/childcare-providers-and-inspections-management-information} (Accessed: 15 August 2026).
+
+OpenStreetMap contributors (2026) \textquotesingle England OpenStreetMap extract\textquotesingle, Geofabrik Download Server. Available at: \url{https://download.geofabrik.de/europe/united-kingdom/england.html} (Accessed: 15 August 2026).
+
+Ordnance Survey (2026a) \textquotesingle Code-Point Open\textquotesingle. Available at: \url{https://www.ordnancesurvey.co.uk/products/code-point-open} (Accessed: 15 August 2026).
+
+Ordnance Survey (2026b) \textquotesingle OS Open Greenspace\textquotesingle. Available at: \url{https://www.ordnancesurvey.co.uk/products/os-open-greenspace} (Accessed: 15 August 2026).
+
+Páez, A. and Scott, D.M. (2004) \textquotesingle Spatial statistics for urban analysis: A review of techniques with examples\textquotesingle, GeoJournal, 61(1), pp. 53-67.
+
+Páez, A., Scott, D.M. and Morency, C. (2012) \textquotesingle Measuring accessibility: Positive and normative implementations of various accessibility indicators\textquotesingle, Journal of Transport Geography, 25, pp. 141-153.
+
+Papadopoulos, E., Sdoukopoulos, A. and Politis, I. (2023) \textquotesingle Measuring compliance with the 15-minute city concept: State-of-the-art, major components and further requirements\textquotesingle, Sustainable Cities and Society, 99, 104875.
+
+Peponis, J., Bafna, S. and Zhang, Z. (2008) \textquotesingle The connectivity of streets: Reach and directional distance\textquotesingle, Environment and Planning B: Planning and Design, 35(5), pp. 881-901.
+
+Pereira, R.H.M., Schwanen, T. and Banister, D. (2017) \textquotesingle Distributive justice and equity in transportation\textquotesingle, Transport Reviews, 37(2), pp. 170-191.
+
+Pohjankukka, J., Pahikkala, T., Nevalainen, P. and Heikkonen, J. (2017) \textquotesingle Estimating the prediction performance of spatial models via spatial k-fold cross validation\textquotesingle, International Journal of Geographical Information Science, 31(10), pp. 2001-2019.
+
+Ren, Z., Zhang, S., Kong, Y., Fu, X., Qin, X. and Zhen, F. (2026) \textquotesingle The classification and determinants of the 15-minute city across 339 Chinese cities\textquotesingle, npj Urban Sustainability, 6, 86.
+
+Rigolon, A. (2016) \textquotesingle A complex landscape of inequity in access to urban parks: A literature review\textquotesingle, Landscape and Urban Planning, 153, pp. 160-169.
+
+Ryan, J. and Martens, K. (2023) \textquotesingle Defining and implementing a sufficient level of accessibility: What\textquotesingle s stopping us?\textquotesingle, Transportation Research Part A: Policy and Practice, 175, 103792.
+
+Sevtsuk, A. and Mekonnen, M. (2012) \textquotesingle Urban network analysis: A new toolbox for ArcGIS\textquotesingle, Revue Internationale de Geomatique, 22(2), pp. 287-305.
+
+Song, Y. and Knaap, G.-J. (2004) \textquotesingle Measuring urban form: Is Portland winning the war on sprawl?\textquotesingle, Journal of the American Planning Association, 70(2), pp. 210-225.
+
+Thornton, L.E., Schroers, R.-D., Lamb, K.E., Daniel, M., Ball, K., Chaix, B., Kestens, Y., Best, K., Oostenbach, L. and Coffee, N.T. (2022) \textquotesingle Operationalising the 20-minute neighbourhood\textquotesingle, International Journal of Behavioral Nutrition and Physical Activity, 19, 15.
+
+Todd, A., Copeland, A., Husband, A., Kasim, A. and Bambra, C. (2015) \textquotesingle Access all areas? An area-level analysis of accessibility to general practice and community pharmacy services in England by urbanity and social deprivation\textquotesingle, BMJ Open, 5, e007328.
+
+Vale, D.S. and Lopes, A.S. (2023) \textquotesingle Accessibility inequality across Europe: A comparison of 15-minute pedestrian accessibility in cities with 100,000 or more inhabitants\textquotesingle, npj Urban Sustainability, 3, 55.
+
+Wang, C.-H. and Chen, N. (2015) \textquotesingle A GIS-based spatial statistical approach to modeling job accessibility by transportation mode: Case study of Columbus, Ohio\textquotesingle, Journal of Transport Geography, 45, pp. 1-11.
+
+Wang, H., Tsoi, K.H. and Loo, B.P.Y. (2025) \textquotesingle An assessment framework for 15-minute cities: Progress worldwide and the impact of urban form\textquotesingle, Transportation Research Part A: Policy and Practice, 199, 104583.
+
+Wang, Z., Han, Q. and de Vries, B. (2019) \textquotesingle Land use/land cover and accessibility: Implications of the correlations for land use and transport planning\textquotesingle, Applied Spatial Analysis and Policy, 12, pp. 923-940.
+
+\input{appendices.tex}
+\end{document}

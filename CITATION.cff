@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the dissertation."
+title: "Beyond the 15-Minute Threshold: Accessibility and Urban Morphology in Greater London"
+type: software
+authors:
+  - family-names: Liu
+    given-names: Wanqi
+date-released: 2026-08
+collection-title: CASA0010 Dissertation
+abstract: "Code, derived results and thesis source for an analysis of everyday-service accessibility and urban morphology in Greater London."
+url: "https://github.com/WanqiLiu1702/CASA0010-Dissertation"
+repository-code: "https://github.com/WanqiLiu1702/CASA0010-Dissertation"
+license: MIT

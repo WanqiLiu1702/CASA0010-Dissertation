@@ -1,0 +1,78 @@
+{
+  "generated_by": "london/scripts/31_model_nine_domain_morphology.py",
+  "grid_cells": 6672,
+  "spatial_cv_folds": 5,
+  "spatial_weights": "Queen contiguity, row-standardised",
+  "moran_permutations": 999,
+  "core_predictors": [
+    "population_density_log1p",
+    "building_coverage_ratio",
+    "mean_street_segment_length_log1p",
+    "local_network_reach_800m_log1p"
+  ],
+  "model_specs": {
+    "form_core": [
+      "population_density_log1p",
+      "building_coverage_ratio",
+      "mean_street_segment_length_log1p",
+      "local_network_reach_800m_log1p"
+    ],
+    "form_plus_functional_mix": [
+      "population_density_log1p",
+      "building_coverage_ratio",
+      "mean_street_segment_length_log1p",
+      "local_network_reach_800m_log1p",
+      "poi_context_diversity_shannon"
+    ],
+    "form_plus_town_centre": [
+      "population_density_log1p",
+      "building_coverage_ratio",
+      "mean_street_segment_length_log1p",
+      "local_network_reach_800m_log1p",
+      "distance_to_nearest_town_centre_log1p"
+    ],
+    "form_plus_income": [
+      "population_density_log1p",
+      "building_coverage_ratio",
+      "mean_street_segment_length_log1p",
+      "local_network_reach_800m_log1p",
+      "income_deprivation_score_2025"
+    ],
+    "form_context_full": [
+      "population_density_log1p",
+      "building_coverage_ratio",
+      "mean_street_segment_length_log1p",
+      "local_network_reach_800m_log1p",
+      "poi_context_diversity_shannon",
+      "distance_to_nearest_town_centre_log1p",
+      "income_deprivation_score_2025"
+    ]
+  },
+  "outcomes": {
+    "domain_count": {
+      "source": "domains_15min_count",
+      "model": "domains_15min_count",
+      "label": "Domains reachable within 15 minutes",
+      "family": "binomial_9_trials",
+      "unit": "domains",
+      "residual_direction": "prediction_minus_observation"
+    },
+    "mean_time": {
+      "source": "equal_domain_mean_time_min",
+      "model": "log_equal_domain_mean_time_min",
+      "label": "Equal-domain mean walking time",
+      "family": "gamma_log",
+      "unit": "minutes",
+      "residual_direction": "observation_minus_prediction"
+    },
+    "facility_count": {
+      "source": "total_distinct_domain_facilities_15min",
+      "model": "log1p_total_distinct_domain_facilities_15min",
+      "label": "Distinct facilities reachable within 15 minutes",
+      "family": "negative_binomial_log",
+      "unit": "facilities",
+      "residual_direction": "prediction_minus_observation"
+    }
+  },
+  "prediction_file": "london/processed_data/morphology/square_500m_nine_domain_model_predictions_london.gpkg"
+}

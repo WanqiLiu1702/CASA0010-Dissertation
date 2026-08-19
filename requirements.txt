@@ -1,0 +1,13 @@
+geopandas==1.1.3
+libpysal==4.15.0
+matplotlib==3.10.9
+networkx==3.6.1
+numpy==2.4.6
+openpyxl==3.1.5
+osmium==4.3.1
+pandas==3.0.3
+pyproj==3.7.2
+scikit-learn==1.8.0
+shapely==2.1.2
+spreg==1.9.0
+statsmodels==0.14.6

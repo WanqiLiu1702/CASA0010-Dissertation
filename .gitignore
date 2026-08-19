@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local inputs and regenerated geospatial outputs
+london/raw_data/
+london/processed_data/
+london/outputs/figures/
+*.gpkg
+*.graphml
+*.pbf
+*.osm
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+
+# LaTeX build products
+thesis/build/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

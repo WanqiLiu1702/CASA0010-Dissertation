@@ -1,0 +1,27 @@
+model,predictor,label,vif
+form_core,population_density_log1p,Population density (log),2.1324222881437596
+form_core,building_coverage_ratio,Building coverage ratio,1.7157582732084298
+form_core,mean_street_segment_length_log1p,Topological segment length (log),1.1575031222841694
+form_core,local_network_reach_800m_log1p,"Local network reach, 800 m (log)",2.361055268899647
+form_plus_functional_mix,population_density_log1p,Population density (log),2.2380703737127248
+form_plus_functional_mix,building_coverage_ratio,Building coverage ratio,1.8979767080548904
+form_plus_functional_mix,mean_street_segment_length_log1p,Topological segment length (log),1.1630851271177913
+form_plus_functional_mix,local_network_reach_800m_log1p,"Local network reach, 800 m (log)",2.471655127837954
+form_plus_functional_mix,poi_context_diversity_shannon,POI functional diversity (Shannon),1.9361139747939022
+form_plus_town_centre,population_density_log1p,Population density (log),2.657583487854313
+form_plus_town_centre,building_coverage_ratio,Building coverage ratio,1.7744302286489293
+form_plus_town_centre,mean_street_segment_length_log1p,Topological segment length (log),1.1576104225252122
+form_plus_town_centre,local_network_reach_800m_log1p,"Local network reach, 800 m (log)",2.4274665033785
+form_plus_town_centre,distance_to_nearest_town_centre_log1p,Distance to nearest town centre (log),2.1979112007057586
+form_plus_income,population_density_log1p,Population density (log),2.2398014291598622
+form_plus_income,building_coverage_ratio,Building coverage ratio,1.7169747127517
+form_plus_income,mean_street_segment_length_log1p,Topological segment length (log),1.1782311242423995
+form_plus_income,local_network_reach_800m_log1p,"Local network reach, 800 m (log)",2.3684834969567583
+form_plus_income,income_deprivation_score_2025,Income deprivation score (2025),1.1240886457073436
+form_context_full,population_density_log1p,Population density (log),2.9110706860823607
+form_context_full,building_coverage_ratio,Building coverage ratio,1.9436252707926207
+form_context_full,mean_street_segment_length_log1p,Topological segment length (log),1.1852096184880194
+form_context_full,local_network_reach_800m_log1p,"Local network reach, 800 m (log)",2.5237556349110797
+form_context_full,poi_context_diversity_shannon,POI functional diversity (Shannon),1.9590049988704379
+form_context_full,distance_to_nearest_town_centre_log1p,Distance to nearest town centre (log),2.2621015416335313
+form_context_full,income_deprivation_score_2025,Income deprivation score (2025),1.1460066459303329

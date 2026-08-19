@@ -1,0 +1,14 @@
+facility_layer,domain,file_exists,destination_points,unique_facility_ids,unique_source_records,duplicate_coordinate_points,blank_names,blank_name_pct,crs_ok,all_geometry_nonempty,all_geometry_valid,all_geometry_point,all_within_buffer_3km,facility_ids_unique,facility_ids_nonblank,domain_mapping_ok,layer_name_ok,analysis_scope_ok,qa_pass
+gp_primary_care,basic_healthcare,True,1217,1217,1217,129,0,0.0,True,True,True,True,True,True,True,True,True,True,True
+pharmacy,basic_healthcare,True,1854,1854,1854,66,0,0.0,True,True,True,True,True,True,True,True,True,True,True
+community_culture,culture_community,True,2597,2597,2597,0,169,6.51,True,True,True,True,True,True,True,True,True,True,True
+library,culture_community,True,445,445,445,0,19,4.27,True,True,True,True,True,True,True,True,True,True,True
+daily_public_services,daily_public_services,True,6337,6337,6337,0,2959,46.69,True,True,True,True,True,True,True,True,True,True,True
+dining_social,dining_social,True,17159,17159,17159,3,468,2.73,True,True,True,True,True,True,True,True,True,True,True
+early_years,education_learning,True,3524,3524,3524,131,0,0.0,True,True,True,True,True,True,True,True,True,True,True
+primary_school,education_learning,True,1951,1951,1951,50,0,0.0,True,True,True,True,True,True,True,True,True,True,True
+public_park,green_public_space,True,11194,11194,2149,0,11194,100.0,True,True,True,True,True,True,True,True,True,True,True
+public_transport,public_transport,True,22717,22717,22717,45,0,0.0,True,True,True,True,True,True,True,True,True,True,True
+food_retail,shopping_supply,True,7457,7457,7457,0,293,3.93,True,True,True,True,True,True,True,True,True,True,True
+leisure_centre,sports_recreation,True,2432,2432,2432,0,564,23.19,True,True,True,True,True,True,True,True,True,True,True
+play_sports_ground,sports_recreation,True,15549,15549,15549,2,14544,93.54,True,True,True,True,True,True,True,True,True,True,True

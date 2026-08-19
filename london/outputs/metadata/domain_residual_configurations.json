@@ -1,0 +1,17 @@
+{
+  "n_cells": 6672,
+  "n_boroughs": 33,
+  "n_domains": 9,
+  "outcome": "capped within-domain mean walking time in minutes",
+  "residual_definition": "observed minus spatial-block OOF prediction",
+  "standardisation": "domain residual divided by pooled OOF RMSE",
+  "positive_direction": "worse accessibility than predicted",
+  "predictors": [
+    "population_density_log1p",
+    "building_coverage_ratio",
+    "mean_street_segment_length_log1p",
+    "local_network_reach_800m_log1p"
+  ],
+  "spatial_folds": 5,
+  "borough_assignment": "grid-cell representative point within borough"
+}
